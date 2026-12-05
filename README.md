@@ -8,6 +8,8 @@ O advogado e o cartório combinam tudo pelo WhatsApp: orçamento, documentos, mi
 
 **🎬 Vídeo do pitch (2 min 40 s):** [`demo/video/minuta_certa_pitch.mp4`](demo/video/minuta_certa_pitch.mp4)
 
+**📊 Slides do pitch (PDF, 14 slides):** [`demo/site/slides/minuta_certa_pitch.pdf`](demo/site/slides/minuta_certa_pitch.pdf). A versão para apresentar no navegador fica em [`demo/site/slides/index.html`](demo/site/slides/index.html) e é publicada junto com a demo em `/slides/index.html`.
+
 ---
 
 ## Sumário

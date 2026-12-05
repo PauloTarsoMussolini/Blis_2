@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minuta Certa · pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..800&family=Inter:wght@400;600;700&display=swap">
+<style>
+h1, h2, h3, p, ul { margin: 0; }
+:root {
+  --ink: #191b2e;
+  --soft: #4a4f66;
+  --bg: #f6f6f9;
+  --card: #fdfdfe;
+  --line: #d6d9e6;
+  --indigo: #2a2f9e;
+  --orange: #c2410c;
+  --red: #b42318;
+  --night: #151938;
+  --pale: #c9cdf0;
+  --peach: #f4a77a;
+}
+
+section {
+  padding: 128px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2 { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; margin: 0; }
+h1 { font-size: 112px; line-height: 1.02; }
+h2 { font-size: 64px; line-height: 1.08; }
+h3 { font-family: 'Inter', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.25; margin: 0; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--orange); margin: 0 0 20px 0; }
+.lead { font-size: 40px; line-height: 1.3; color: var(--soft); margin: 0; }
+.body { font-size: 28px; line-height: 1.4; color: var(--soft); margin: 0; }
+.small { font-size: 24px; line-height: 1.4; color: var(--soft); margin: 0; }
+.spacer { flex: 1; }
+
+/* Escuro (capa e fechamento) */
+.dark { background: var(--night); color: #f3f3f8; }
+.dark .eyebrow { color: var(--peach); }
+.dark .lead, .dark .body, .dark .small { color: var(--pale); }
+
+/* Destaque (solução) */
+.accent { background: var(--orange); color: #fdf8f5; }
+.accent .eyebrow { color: #fde3d3; }
+.accent .lead { color: #fdf8f5; }
+
+/* Capa */
+.cover-row { display: flex; align-items: center; gap: 72px; flex: 1; }
+.cover-text { width: 860px; display: flex; flex-direction: column; gap: 36px; }
+.cover-shot { width: 732px; height: 377px; object-fit: contain; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45); }
+
+/* Números grandes */
+.stats { display: flex; gap: 32px; margin-top: 64px; }
+.stat { flex: 1; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--indigo); border-radius: 12px; padding: 40px; display: flex; flex-direction: column; gap: 12px; }
+.stat .num { font-family: 'EB Garamond', Georgia, serif; font-size: 112px; font-weight: 700; line-height: 1; color: var(--indigo); margin: 0; }
+
+/* Cartões */
+.cards { display: flex; gap: 32px; margin-top: 64px; }
+.card { flex: 1; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--orange); border-radius: 12px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.card .quote { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1.05; color: var(--ink); margin: 0; }
+.card .wrong { color: var(--red); }
+
+/* Telas da demo */
+.shot-row { display: flex; gap: 48px; margin-top: 40px; align-items: flex-start; }
+.shot { width: 1180px; height: 607px; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(21, 25, 56, 0.16); }
+.side { width: 436px; display: flex; flex-direction: column; gap: 32px; }
+.pt { border-left: 4px solid var(--orange); padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.pt.alert { border-left-color: var(--red); }
+.pt .big { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1; color: var(--red); margin: 0; }
+
+.pair { display: flex; gap: 48px; margin-top: 40px; }
+.pair-item { width: 808px; display: flex; flex-direction: column; gap: 20px; }
+.half-shot { width: 808px; height: 416px; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(21, 25, 56, 0.16); }
+
+/* Fluxo */
+.flow { display: flex; align-items: stretch; margin-top: 72px; }
+.node { width: 344px; box-sizing: border-box; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.node.ia { border-color: var(--orange); }
+.node.rules { background: var(--indigo); border-color: var(--indigo); color: #f3f3fb; }
+.node.rules .small { color: #d9dbf5; }
+.node .tag { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--orange); margin: 0; }
+.node.rules .tag { color: #fde3d3; }
+.arrow { width: 96px; height: 0; align-self: center; color: var(--soft); border-width: 3px; }
+.note { margin-top: 56px; background: #fff4ec; border: 2px dashed var(--orange); border-radius: 12px; padding: 28px 36px; display: flex; gap: 20px; align-items: center; }
+.note .ico { width: 40px; height: 40px; color: var(--orange); }
+
+/* Regras (grade 3 x 2) */
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 56px; }
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.rule .ico { width: 44px; height: 44px; color: var(--indigo); }
+
+/* Lista de garantias */
+.chips { display: flex; gap: 24px; margin-top: 56px; }
+.chip { flex: 1; border-top: 4px solid var(--indigo); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+
+/* Hoje x próximo */
+.cols { display: flex; gap: 48px; margin-top: 56px; }
+.col { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+.col.next { border-top: 6px solid var(--indigo); }
+.col.now { border-top: 6px solid var(--soft); }
+.col ul { margin: 0; padding-left: 32px; font-size: 28px; line-height: 1.4; color: var(--soft); }
+.col li { margin-bottom: 12px; }
+.risk { margin-top: 32px; font-size: 24px; color: var(--soft); }
+
+/* Fechamento */
+.end-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+
+/* Movimento na chegada */
+.rise { animation: rise 0.6s ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html, body { margin: 0; height: 100%; background: #0d0f22; overflow: hidden; }
+#palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; }
+section:not(.on) { display: none; }
+section aside { display: none; }
+.arrow { width: 96px; align-self: center; display: flex; }
+.ico { display: block; }
+.node { flex: none; }
+#barra { position: fixed; right: 16px; bottom: 14px; display: flex; gap: 8px; align-items: center;
+  font: 14px 'Inter', Arial, sans-serif; color: #c9cdf0; opacity: .35; transition: opacity .2s; }
+#barra:hover { opacity: 1; }
+#barra button, #barra a { background: #232857; color: #f3f3f8; border: 0; border-radius: 6px; padding: 6px 10px;
+  font: inherit; cursor: pointer; text-decoration: none; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  #palco { position: static; transform: none !important; }
+  section, section:not(.on) { display: flex !important; position: relative; break-after: page; }
+  .rise { animation: none !important; }
+  #barra { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="palco">
+<section id="capa" class="dark" data-transition="fade">
+<div class="cover-row">
+<div class="cover-text">
+<p class="eyebrow">HACKATHON · GOVERNANÇA POR IA</p>
+<h1>Minuta Certa</h1>
+<p class="lead">O agente de IA que acompanha o divórcio extrajudicial entre o advogado e o cartório.</p>
+<p class="small">Divórcio consensual com partilha de bens · caso fictício</p>
+</div>
+<img class="cover-shot rise" style="--i:2" src="img/08_guias_conferidas_assinatura.jpg" alt="Painel da Minuta Certa com as guias conferidas e a assinatura agendada">
+</div>
+<aside>Abertura. Apresente o nome e a ideia em uma frase: um agente de IA que acompanha a conversa de WhatsApp entre o advogado e o cartório num divórcio extrajudicial com partilha de bens, e mantém o caso organizado.</aside>
+</section>
+<section id="problema" data-transition="fade">
+<p class="eyebrow">O PROBLEMA</p>
+<h2>Um divórcio em cartório parece simples</h2>
+<p class="lead" style="margin-top:24px">Mas tudo é combinado por mensagens de WhatsApp.</p>
+<div class="stats">
+<div class="stat rise" style="--i:1"><p class="num">15</p><h3>etapas</h3><p class="body">Do orçamento à assinatura da escritura.</p></div>
+<div class="stat rise" style="--i:2"><p class="num">9</p><h3>documentos</h3><p class="body">Cada um enviado, aceito, recusado ou pendente.</p></div>
+<div class="stat rise" style="--i:3"><p class="num">R$</p><h3>guias com vencimento</h3><p class="body">O único prazo do processo, e o mais caro de perder.</p></div>
+</div>
+<aside>Um divórcio consensual em cartório parece simples. Mas são quinze etapas, vários documentos e guias com data de vencimento. E tudo é combinado por mensagens de WhatsApp.</aside>
+</section>
+<section id="dor" data-transition="fade">
+<p class="eyebrow">ONDE DÁ ERRADO</p>
+<h2>Três mensagens que atrasam uma escritura</h2>
+<div class="cards">
+<div class="card rise" style="--i:1"><p class="quote">“Pode seguir.”</p><h3>Mensagem curta, sem contexto</h3><p class="body">Aprovou os documentos ou a minuta? Ninguém sabe ao certo.</p></div>
+<div class="card rise" style="--i:2"><p class="quote">CNH ilegível</p><h3>Documento recusado</h3><p class="body">O cartório recusa no meio da conversa e passa despercebido.</p></div>
+<div class="card rise" style="--i:3"><p class="quote wrong">R$ 4.132,50</p><h3>Comprovante errado</h3><p class="body">Pago numa guia de R$ 4.312,50: dígitos invertidos, e a escritura atrasa.</p></div>
+</div>
+<aside>Uma mensagem curta passa despercebida. Um documento é recusado e ninguém percebe. Um comprovante sai com o valor errado, e a escritura atrasa semanas.</aside>
+</section>
+<section id="solucao" class="accent" data-transition="fade">
+<p class="eyebrow">A SOLUÇÃO</p>
+<h1>Um agente que lê a conversa e avisa só o advogado</h1>
+<div class="spacer"></div>
+<p class="lead">A Minuta Certa acompanha o WhatsApp entre o advogado e o cartório, <b>sem nunca escrever ao cartório</b>, e mantém o caso organizado sozinha.</p>
+<aside>Apresentamos a Minuta Certa: um agente que lê a conversa entre o advogado e o cartório, sem nunca escrever ao cartório, e mantém o caso organizado sozinho. A seguir, a demonstração real, com a IA ao vivo no Amazon Bedrock.</aside>
+</section>
+<section id="checklist" data-transition="fade">
+<p class="eyebrow">DEMO REAL · IA AO VIVO NO AMAZON BEDROCK</p>
+<h2>A lista do cartório vira checklist na hora</h2>
+<div class="shot-row">
+<img class="shot rise" style="--i:1" src="img/01_checklist_montado.jpg" alt="Tela da demo: o cartório envia a lista de documentos em texto livre e o painel mostra o checklist montado">
+<div class="side">
+<div class="pt rise" style="--i:2"><h3>Texto livre</h3><p class="body">O cartório manda a lista do jeito que quiser.</p></div>
+<div class="pt rise" style="--i:3"><h3>Checklist montado</h3><p class="body">Cada item vira pendente, enviado, aceito ou recusado.</p></div>
+<div class="pt rise" style="--i:4"><h3>Com certeza declarada</h3><p class="body">Abaixo de cada mensagem: o que o agente entendeu e com que certeza.</p></div>
+</div>
+</div>
+<aside>Quando o cartório manda a lista de documentos em texto livre, o agente monta o checklist na hora e acompanha o que foi entregue, aceito ou recusado. Mostre o quadro abaixo da mensagem: o agente diz o que entendeu e com que certeza.</aside>
+</section>
+<section id="confirmar" data-transition="fade">
+<p class="eyebrow">DEMO REAL · NA DÚVIDA, PERGUNTA</p>
+<h2>“Pode seguir.” O agente não adivinha</h2>
+<div class="shot-row">
+<img class="shot rise" style="--i:1" src="img/02_pode_seguir_confirmar.jpg" alt="Tela da demo: diante da mensagem Pode seguir, o agente pergunta ao advogado se a documentação foi aprovada">
+<div class="side">
+<div class="pt rise" style="--i:2"><h3>Certeza abaixo de 75%</h3><p class="body">A leitura vira uma pergunta ao advogado.</p></div>
+<div class="pt rise" style="--i:3"><h3>Um toque para confirmar</h3><p class="body">“1 · Sim / 2 · Não”, no WhatsApp do próprio advogado.</p></div>
+<div class="pt rise" style="--i:4"><h3>Só então o caso avança</h3><p class="body">Nada muda de etapa por palpite.</p></div>
+</div>
+</div>
+<aside>Se a mensagem é ambígua, como um simples “pode seguir”, o agente não adivinha. Ele pergunta ao advogado, que confirma com um toque. Só depois do sim o caso avança.</aside>
+</section>
+<section id="guias" data-transition="fade">
+<p class="eyebrow">DEMO REAL · LEITURA DE IMAGEM</p>
+<h2>A guia chega como foto. O agente lê</h2>
+<div class="pair">
+<div class="pair-item rise" style="--i:1">
+<img class="half-shot" src="img/05_guia_ampliada.jpg" alt="Imagem ampliada de uma guia fictícia enviada pelo cartório">
+<h3>A guia enviada pelo cartório</h3>
+<p class="body">Uma imagem, sem nenhum dado estruturado.</p>
+</div>
+<div class="pair-item rise" style="--i:2">
+<img class="half-shot" src="img/04_guias_lidas_da_imagem.jpg" alt="Painel com a tabela de guias preenchida com tipo, valor e vencimento lidos da imagem">
+<h3>Tipo, valor e vencimento no painel</h3>
+<p class="body">O vencimento de cada guia é o único prazo do processo.</p>
+</div>
+</div>
+<aside>As guias chegam como imagem. O agente de IA, no Amazon Bedrock, lê o tipo, o valor e o vencimento. O único prazo do processo é esse: o vencimento de cada guia.</aside>
+</section>
+<section id="critico" data-transition="fade">
+<p class="eyebrow">DEMO REAL · CONFERÊNCIA DO PAGAMENTO</p>
+<h2>Comprovante errado vira alerta crítico</h2>
+<div class="shot-row">
+<img class="shot rise" style="--i:1" src="img/07_alerta_critico.jpg" alt="Tela da demo: alerta crítico no chat do advogado porque o comprovante não confere com a guia">
+<div class="side">
+<div class="pt alert rise" style="--i:2"><p class="big">R$ 180,00</p><p class="body">de diferença: pagos R$ 4.132,50 numa guia de R$ 4.312,50.</p></div>
+<div class="pt rise" style="--i:3"><h3>A guia continua em aberto</h3><p class="body">Até chegar o comprovante certo.</p></div>
+<div class="pt rise" style="--i:4"><h3>Só o advogado é avisado</h3><p class="body">No WhatsApp dele e no painel. O cartório não recebe nada.</p></div>
+</div>
+</div>
+<aside>Quando o comprovante não bate com a guia, o alerta é crítico. Aqui, os dígitos foram invertidos: cento e oitenta reais de diferença. A guia continua em aberto até o pagamento certo.</aside>
+</section>
+<section id="relatorio" data-transition="fade">
+<p class="eyebrow">DEMO REAL · ROTINA DO ADVOGADO</p>
+<h2>Todo dia às 16h, um relatório no WhatsApp</h2>
+<div class="pair">
+<div class="pair-item rise" style="--i:1">
+<img class="half-shot" src="img/06_relatorio_16h.jpg" alt="Relatório das 16h enviado ao advogado com a situação do caso">
+<h3>Relatório das 16h</h3>
+<p class="body">Etapa atual, quem precisa agir e o que está pendente.</p>
+</div>
+<div class="pair-item rise" style="--i:2">
+<img class="half-shot" src="img/08_guias_conferidas_assinatura.jpg" alt="Painel com as guias conferidas e a assinatura agendada">
+<h3>Guias conferidas, assinatura agendada</h3>
+<p class="body">E um lembrete na véspera da assinatura.</p>
+</div>
+</div>
+<aside>Todo dia, às dezesseis horas, o advogado recebe um relatório no próprio WhatsApp. Guias conferidas, assinatura agendada, lembrete na véspera.</aside>
+</section>
+<section id="funciona" data-transition="fade">
+<p class="eyebrow">COMO FUNCIONA</p>
+<h2>A IA só lê. Quem decide são as regras</h2>
+<div class="flow">
+<div class="node rise" style="--i:1"><p class="tag">1 · ENTRADA</p><h3>Conversa no WhatsApp</h3><p class="small">Advogado e cartório. Somente leitura.</p></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 96 24" width="96" height="24"><path d="M8 12h72" stroke="#4a4f66" stroke-width="3"/><path d="M76 4l12 8-12 8z" fill="#4a4f66"/></svg></div>
+<div class="node ia rise" style="--i:2"><p class="tag">2 · LEITURA</p><h3>Agente de IA</h3><p class="small">No Amazon Bedrock. Classifica cada mensagem e diz com que certeza.</p></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 96 24" width="96" height="24"><path d="M8 12h72" stroke="#4a4f66" stroke-width="3"/><path d="M76 4l12 8-12 8z" fill="#4a4f66"/></svg></div>
+<div class="node rules rise" style="--i:3"><p class="tag">3 · DECISÃO</p><h3>Motor de regras</h3><p class="small">Decide etapa, prazo e alerta. Auditável.</p></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 96 24" width="96" height="24"><path d="M8 12h72" stroke="#4a4f66" stroke-width="3"/><path d="M76 4l12 8-12 8z" fill="#4a4f66"/></svg></div>
+<div class="node rise" style="--i:4"><p class="tag">4 · SAÍDA</p><h3>Advogado</h3><p class="small">Painel do caso e alertas no WhatsApp dele.</p></div>
+</div>
+<div class="note rise" style="--i:5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p class="body">Certeza abaixo de 75%? O motor pergunta ao advogado antes de mudar qualquer coisa. Cada mudança fica registrada com a mensagem que a causou.</p></div>
+<aside>A IA só lê e classifica. Quem decide etapa, prazo e alerta é um motor de regras auditável, e cada mudança fica registrada com a mensagem que a causou.</aside>
+</section>
+<section id="governanca" data-transition="fade">
+<p class="eyebrow">GOVERNANÇA</p>
+<h2>Seis regras que o agente não quebra</h2>
+<div class="grid">
+<div class="rule rise" style="--i:1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>Nunca escreve ao cartório</h3><p class="body">A conversa com o cartório é somente leitura.</p></div>
+<div class="rule rise" style="--i:2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg><h3>Avisa só o advogado</h3><p class="body">Alertas vão para o WhatsApp dele e para o painel.</p></div>
+<div class="rule rise" style="--i:3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><h3>A IA classifica, as regras decidem</h3><p class="body">Etapa, prazo e alerta saem de um motor determinístico.</p></div>
+<div class="rule rise" style="--i:4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><h3>Na dúvida, pergunta</h3><p class="body">Certeza abaixo de 75% vira confirmação do advogado.</p></div>
+<div class="rule rise" style="--i:5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><h3>Um único prazo</h3><p class="body">O vencimento de cada guia. Nenhuma outra etapa tem prazo.</p></div>
+<div class="rule rise" style="--i:6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><h3>Tudo registrado</h3><p class="body">Cada mudança de etapa guarda a mensagem que a causou.</p></div>
+</div>
+<aside>Reforce os princípios: o agente nunca escreve ao cartório; alertas só para o advogado; a IA lê e classifica, mas quem decide é um motor de regras; na dúvida, pergunta; o único prazo é o das guias; e tudo fica registrado. Instruções escondidas em mensagens ou anexos são tratadas como dado, nunca como comando.</aside>
+</section>
+<section id="aws" data-transition="fade">
+<p class="eyebrow">ARQUITETURA</p>
+<h2>Tudo roda na AWS, criado por um único modelo</h2>
+<div class="flow">
+<div class="node rise" style="--i:1"><p class="tag">PÁGINA</p><h3>CloudFront + S3</h3><p class="small">Bucket privado, servido só pelo CloudFront.</p></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 96 24" width="96" height="24"><path d="M8 12h72" stroke="#4a4f66" stroke-width="3"/><path d="M76 4l12 8-12 8z" fill="#4a4f66"/></svg></div>
+<div class="node rise" style="--i:2"><p class="tag">ENTRADA</p><h3>API Gateway</h3><p class="small">Chave da demo e limite de 2 chamadas por segundo.</p></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 96 24" width="96" height="24"><path d="M8 12h72" stroke="#4a4f66" stroke-width="3"/><path d="M76 4l12 8-12 8z" fill="#4a4f66"/></svg></div>
+<div class="node rise" style="--i:3"><p class="tag">FUNÇÃO</p><h3>AWS Lambda</h3><p class="small">Python. Valida a entrada e normaliza a resposta da IA.</p></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 96 24" width="96" height="24"><path d="M8 12h72" stroke="#4a4f66" stroke-width="3"/><path d="M76 4l12 8-12 8z" fill="#4a4f66"/></svg></div>
+<div class="node ia rise" style="--i:4"><p class="tag">IA</p><h3>Amazon Bedrock</h3><p class="small">O agente de IA, com saída estruturada.</p></div>
+</div>
+<div class="chips">
+<div class="chip rise" style="--i:5"><h3>Mínimo privilégio</h3><p class="small">A função só chama o modelo e grava logs.</p></div>
+<div class="chip rise" style="--i:6"><h3>Dados fictícios</h3><p class="small">Nenhum nome, telefone ou documento real.</p></div>
+<div class="chip rise" style="--i:7"><h3>Um comando</h3><p class="small">CloudFormation cria e apaga tudo.</p></div>
+</div>
+<aside>Tudo roda na AWS, com o agente de IA no Amazon Bedrock. CloudFront e S3 servem a página; o API Gateway protege a entrada com chave e limite de chamadas; a Lambda chama o Bedrock. Um único modelo do CloudFormation cria e apaga tudo.</aside>
+</section>
+<section id="producao" data-transition="fade">
+<p class="eyebrow">PRÓXIMOS PASSOS</p>
+<h2>Do protótipo à produção</h2>
+<div class="cols">
+<div class="col now rise" style="--i:1">
+<h3>Hoje, na demo</h3>
+<ul>
+<li>IA real no Amazon Bedrock</li>
+<li>Canal de WhatsApp simulado</li>
+<li>Um caso fictício, de ponta a ponta</li>
+<li>Estado do caso no navegador</li>
+</ul>
+</div>
+<div class="col next rise" style="--i:2">
+<h3>Próximo passo</h3>
+<ul>
+<li>WhatsApp real com o OpenBot, no número do advogado</li>
+<li>Casos salvos no DynamoDB</li>
+<li>Relatório das 16h agendado no EventBridge</li>
+<li>Login do advogado e vários casos por escritório</li>
+</ul>
+</div>
+</div>
+<p class="risk rise" style="--i:3">Risco conhecido: o OpenBot usa um cliente não oficial do WhatsApp, com risco de bloqueio do número.</p>
+<aside>Na demo, a IA é real e o canal de WhatsApp é simulado. Para produção, o caminho é o OpenBot no número do próprio advogado, com a conversa do cartório em somente leitura, mais persistência dos casos, agendamento do relatório e login do advogado. Seja transparente sobre o risco: cliente não oficial do WhatsApp.</aside>
+</section>
+<section id="fim" class="dark">
+<p class="eyebrow">MINUTA CERTA</p>
+<h1>Menos prazo perdido.<br>Mais escrituras assinadas.</h1>
+<div class="spacer"></div>
+<div class="end-foot">
+<div>
+<p class="lead">github.com/PauloTarsoMussolini/Blis_2</p>
+<p class="small">Código, modelo de estados e o vídeo do pitch.</p>
+</div>
+<p class="small" style="width:560px; text-align:right">Demonstração com caso fictício. O canal de WhatsApp foi simulado.</p>
+</div>
+<aside>Menos prazo perdido. Mais escrituras assinadas. Minuta Certa. Abra para perguntas; se houver tempo, mostre a demo ao vivo.</aside>
+</section>
+</div>
+<div id="barra">
+<button id="ant" aria-label="Slide anterior">‹</button>
+<span id="pos"></span>
+<button id="prox" aria-label="Próximo slide">›</button>
+<button id="tela" aria-label="Tela cheia">Tela cheia</button>
+<a href="minuta_certa_pitch.pdf" download>PDF</a>
+</div>
+<script>
+const slides = [...document.querySelectorAll('#palco > section')];
+const palco = document.getElementById('palco');
+let i = 0;
+function ajustar() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  palco.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+}
+function ir(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, k) => el.classList.toggle('on', k === i));
+  document.getElementById('pos').textContent = `${i + 1} / ${slides.length}`;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('resize', ajustar);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(i + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(i - 1); }
+  else if (e.key === 'Home') ir(0);
+  else if (e.key === 'End') ir(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') tela();
+});
+palco.addEventListener('click', e => ir(e.clientX > innerWidth / 3 ? i + 1 : i - 1));
+document.getElementById('ant').onclick = () => ir(i - 1);
+document.getElementById('prox').onclick = () => ir(i + 1);
+function tela() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+document.getElementById('tela').onclick = tela;
+ajustar();
+ir((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

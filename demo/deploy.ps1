@@ -34,7 +34,7 @@ if (-not $SoSite) {
 $saidas = Invoke-Aws cloudformation describe-stacks --stack-name $Pilha --query 'Stacks[0].Outputs' --output json | ConvertFrom-Json
 $o = @{}; $saidas | ForEach-Object { $o[$_.OutputKey] = $_.OutputValue }
 
-$tipos = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'application/javascript; charset=utf-8'; '.json' = 'application/json; charset=utf-8'; '.png' = 'image/png' }
+$tipos = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'application/javascript; charset=utf-8'; '.json' = 'application/json; charset=utf-8'; '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.pdf' = 'application/pdf' }
 $site = Join-Path $raiz 'site'
 Get-ChildItem $site -Recurse -File | ForEach-Object {
   $rel = $_.FullName.Substring($site.Length + 1).Replace('\', '/')
