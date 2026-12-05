@@ -1,0 +1,20 @@
+# Segredos e arquivos gerados pelo deploy (contêm a chave da demo e o número da conta AWS)
+demo/chave_demo.txt
+demo/infra/.packaged.yaml
+
+# Configuração local do Claude Code
+.claude/
+
+# Arquivos intermediários do vídeo (áudios, prévias)
+demo/video/build/
+demo/video/PROMPT_LUDYTE.txt
+
+# Python / Node / sistema
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+~$*

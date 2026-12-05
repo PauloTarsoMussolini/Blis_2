@@ -1,0 +1,160 @@
+{
+  "modelo": "divorcio_extrajudicial",
+  "versao": "0.3",
+  "escopo": "somente partilha de bens; questoes sobre filhos fora do modelo",
+  "atualizado_em": "2026-12-05",
+  "governanca": {
+    "hospedagem": "aws",
+    "numero_whatsapp": "numero_pessoal_do_advogado",
+    "conversa_cartorio": "read_only",
+    "agente_envia_ao_cartorio": false,
+    "destinatarios_alerta": ["whatsapp_advogado", "painel"],
+    "confirmar_quando_incerto": true,
+    "conteudo_whatsapp": "sem anexos e sem numeros de documentos pessoais"
+  },
+  "prazos": {
+    "regra": "somente pagamento das guias tem prazo; demais estados sem prazo",
+    "prazos_pagamento": "vencimento lido de cada guia enviada pelo cartorio",
+    "tempo_parado": "informativo no painel e no relatorio, sem alerta"
+  },
+  "estados": [
+    {"id": "CASO_ABERTO", "passos": [1], "quem_age": "advogado"},
+    {"id": "ORCAMENTO_SOLICITADO", "passos": [2], "quem_age": "cartorio"},
+    {"id": "ORCAMENTO_RECEBIDO", "passos": [2, 3], "quem_age": "advogado"},
+    {"id": "LISTA_DOCS_SOLICITADA", "passos": [3], "quem_age": "cartorio"},
+    {"id": "DOCS_EM_PREPARACAO", "passos": [4], "quem_age": "advogado"},
+    {"id": "DOCS_EM_ANALISE", "passos": [5], "quem_age": "cartorio"},
+    {"id": "DOCS_PENDENTES", "passos": [5, 6], "quem_age": "advogado"},
+    {"id": "DOCS_APROVADOS", "passos": [6, 7], "quem_age": "advogado"},
+    {"id": "MINUTA_SOLICITADA", "passos": [7], "quem_age": "cartorio"},
+    {"id": "MINUTA_EM_REVISAO", "passos": [8, 10], "quem_age": "advogado"},
+    {"id": "MINUTA_EM_AJUSTE", "passos": [9], "quem_age": "cartorio"},
+    {"id": "MINUTA_APROVADA", "passos": [9, 10], "quem_age": "advogado"},
+    {"id": "GUIAS_SOLICITADAS", "passos": [10], "quem_age": "cartorio"},
+    {"id": "GUIAS_A_PAGAR", "passos": [11, 12], "quem_age": "advogado", "prazo": "vencimento_de_cada_guia"},
+    {"id": "GUIAS_PAGAS", "passos": [12, 13], "quem_age": "advogado"},
+    {"id": "ASSINATURA_SOLICITADA", "passos": [13], "quem_age": "cartorio"},
+    {"id": "DATA_A_CONFIRMAR", "passos": [14, 15], "quem_age": "advogado"},
+    {"id": "ASSINATURA_AGENDADA", "passos": [15], "quem_age": null, "data_referencia": "data_hora_assinatura"},
+    {"id": "CONCLUIDO", "passos": [], "quem_age": null, "final": true},
+    {"id": "SUSPENSO", "passos": [], "quem_age": "advogado", "fora_do_relatorio": true, "alertas_de_guia_continuam": true, "manual": true},
+    {"id": "CANCELADO", "passos": [], "quem_age": null, "final": true, "manual": true}
+  ],
+  "eventos": [
+    {"id": "EV_A_PEDE_ORCAMENTO", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado pede orcamento da escritura com briefing dos bens"},
+    {"id": "EV_C_ENVIA_ORCAMENTO", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio informa valor da escritura", "extrai": ["valor"]},
+    {"id": "EV_A_PEDE_LISTA_DOCS", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado pede relacao de documentos"},
+    {"id": "EV_C_ENVIA_LISTA_DOCS", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio envia relacao de documentos", "extrai": ["itens_checklist", "validades"]},
+    {"id": "EV_A_ENVIA_DOCS", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado envia documentos ou minuta da partilha", "extrai": ["itens_checklist"]},
+    {"id": "EV_C_APONTA_PENDENCIA", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio enumera documentos faltantes ou a refazer", "extrai": ["itens_pendentes"]},
+    {"id": "EV_C_APROVA_DOCS", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio confirma que a documentacao esta completa"},
+    {"id": "EV_A_PEDE_MINUTA", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado pede minuta da escritura"},
+    {"id": "EV_C_ENVIA_MINUTA", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio envia minuta (nova versao)", "extrai": ["versao_minuta"]},
+    {"id": "EV_C_RESPONDE_DUVIDAS", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio responde questionamentos sem nova minuta"},
+    {"id": "EV_A_DEVOLVE_MINUTA", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado devolve minuta com alteracoes ou duvidas"},
+    {"id": "EV_A_APROVA_MINUTA", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado da OK na minuta"},
+    {"id": "EV_A_PEDE_GUIAS", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado pede guias de taxas e impostos"},
+    {"id": "EV_C_ENVIA_GUIA", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio envia uma guia", "extrai": ["tipo", "valor", "vencimento"]},
+    {"id": "EV_A_ENVIA_COMPROVANTE", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado envia comprovante de pagamento", "extrai": ["valor", "data_pagamento", "guia_referente"]},
+    {"id": "EV_A_PEDE_AGENDAMENTO", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado pede agendamento da assinatura"},
+    {"id": "EV_C_PROPOE_DATA", "autor": "cartorio", "fonte": "conversa", "descricao": "Cartorio propoe data, hora e modalidade", "extrai": ["data_hora", "modalidade"]},
+    {"id": "EV_A_CONFIRMA_DATA", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado confirma data da assinatura"},
+    {"id": "EV_A_RECUSA_DATA", "autor": "advogado", "fonte": "conversa", "descricao": "Advogado recusa data e pede outra"},
+    {"id": "EV_GUIAS_TODAS_CONFERIDAS", "autor": "sistema", "fonte": "regra", "descricao": "Todas as guias do caso com status CONFERIDA"},
+    {"id": "EV_PAINEL_CONCLUIR", "autor": "advogado", "fonte": "painel", "descricao": "Advogado marca escritura assinada"},
+    {"id": "EV_PAINEL_SUSPENDER", "autor": "advogado", "fonte": "painel", "descricao": "Advogado suspende o caso"},
+    {"id": "EV_PAINEL_RETOMAR", "autor": "advogado", "fonte": "painel", "descricao": "Advogado retoma o caso no estado anterior"},
+    {"id": "EV_PAINEL_CANCELAR", "autor": "advogado", "fonte": "painel", "descricao": "Advogado cancela o caso"}
+  ],
+  "transicoes": [
+    {"de": "CASO_ABERTO", "evento": "EV_A_PEDE_ORCAMENTO", "para": "ORCAMENTO_SOLICITADO"},
+    {"de": "ORCAMENTO_SOLICITADO", "evento": "EV_C_ENVIA_ORCAMENTO", "para": "ORCAMENTO_RECEBIDO"},
+    {"de": "ORCAMENTO_SOLICITADO", "evento": "EV_A_PEDE_LISTA_DOCS", "para": "LISTA_DOCS_SOLICITADA"},
+    {"de": "ORCAMENTO_RECEBIDO", "evento": "EV_A_PEDE_LISTA_DOCS", "para": "LISTA_DOCS_SOLICITADA"},
+    {"de": "LISTA_DOCS_SOLICITADA", "evento": "EV_C_ENVIA_LISTA_DOCS", "para": "DOCS_EM_PREPARACAO"},
+    {"de": "DOCS_EM_PREPARACAO", "evento": "EV_A_ENVIA_DOCS", "condicao": "checklist_obrigatorio_enviado", "para": "DOCS_EM_ANALISE"},
+    {"de": "DOCS_EM_ANALISE", "evento": "EV_C_APONTA_PENDENCIA", "para": "DOCS_PENDENTES"},
+    {"de": "DOCS_PENDENTES", "evento": "EV_A_ENVIA_DOCS", "condicao": "pendencias_cobertas", "para": "DOCS_EM_ANALISE"},
+    {"de": "DOCS_EM_ANALISE", "evento": "EV_C_APROVA_DOCS", "para": "DOCS_APROVADOS"},
+    {"de": "DOCS_EM_ANALISE", "evento": "EV_A_PEDE_MINUTA", "para": "MINUTA_SOLICITADA", "alerta": "DESVIO_FLUXO"},
+    {"de": "DOCS_APROVADOS", "evento": "EV_A_PEDE_MINUTA", "para": "MINUTA_SOLICITADA"},
+    {"de": "MINUTA_SOLICITADA", "evento": "EV_C_ENVIA_MINUTA", "para": "MINUTA_EM_REVISAO"},
+    {"de": "MINUTA_EM_REVISAO", "evento": "EV_A_DEVOLVE_MINUTA", "para": "MINUTA_EM_AJUSTE", "efeito": "rodadas_minuta += 1"},
+    {"de": "MINUTA_EM_AJUSTE", "evento": "EV_C_ENVIA_MINUTA", "para": "MINUTA_EM_REVISAO"},
+    {"de": "MINUTA_EM_AJUSTE", "evento": "EV_C_RESPONDE_DUVIDAS", "para": "MINUTA_EM_REVISAO"},
+    {"de": "MINUTA_EM_REVISAO", "evento": "EV_A_APROVA_MINUTA", "para": "MINUTA_APROVADA"},
+    {"de": "MINUTA_APROVADA", "evento": "EV_A_PEDE_GUIAS", "para": "GUIAS_SOLICITADAS"},
+    {"de": "GUIAS_SOLICITADAS", "evento": "EV_C_ENVIA_GUIA", "para": "GUIAS_A_PAGAR"},
+    {"de": "GUIAS_A_PAGAR", "evento": "EV_GUIAS_TODAS_CONFERIDAS", "para": "GUIAS_PAGAS"},
+    {"de": "GUIAS_A_PAGAR", "evento": "EV_A_PEDE_AGENDAMENTO", "para": "ASSINATURA_SOLICITADA", "alerta": "DESVIO_FLUXO"},
+    {"de": "GUIAS_PAGAS", "evento": "EV_A_PEDE_AGENDAMENTO", "para": "ASSINATURA_SOLICITADA"},
+    {"de": "ASSINATURA_SOLICITADA", "evento": "EV_C_PROPOE_DATA", "para": "DATA_A_CONFIRMAR"},
+    {"de": "DATA_A_CONFIRMAR", "evento": "EV_A_RECUSA_DATA", "para": "ASSINATURA_SOLICITADA"},
+    {"de": "DATA_A_CONFIRMAR", "evento": "EV_A_CONFIRMA_DATA", "para": "ASSINATURA_AGENDADA", "condicao_alerta": "sem_pendencias_abertas"},
+    {"de": "ASSINATURA_AGENDADA", "evento": "EV_PAINEL_CONCLUIR", "para": "CONCLUIDO"},
+    {"de": "*", "evento": "EV_PAINEL_SUSPENDER", "para": "SUSPENSO", "efeito": "guardar_estado_anterior"},
+    {"de": "SUSPENSO", "evento": "EV_PAINEL_RETOMAR", "para": "@estado_anterior"},
+    {"de": "*", "evento": "EV_PAINEL_CANCELAR", "para": "CANCELADO"}
+  ],
+  "regras_gerais": [
+    "Uma mensagem pode gerar varios eventos; aplicar na ordem em que aparecem.",
+    "Mensagem com classificacao incerta gera alerta CONFIRMAR e nao muda o estado.",
+    "Evento sem transicao valida no estado atual gera alerta CONFIRMAR para o advogado decidir.",
+    "Pedido de documento pelo cartorio apos DOCS_APROVADOS cria pendencia no checklist e a marca PENDENCIA_DOC_TARDIA, sem voltar o estado.",
+    "EV_C_ENVIA_GUIA em GUIAS_A_PAGAR adiciona nova guia sem mudar o estado.",
+    "EV_A_ENVIA_COMPROVANTE atualiza a guia referente; a conferencia gera CONFERIDA ou DIVERGENTE.",
+    "Toda transicao registra mensagem de origem, data/hora e se foi automatica ou confirmada."
+  ],
+  "alertas": {
+    "niveis": {
+      "INFO": {"whatsapp": "relatorio_16h", "painel": true},
+      "ATENCAO": {"whatsapp": "imediato", "painel": true},
+      "CRITICO": {"whatsapp": "imediato_sem_dedup", "painel": true},
+      "DESVIO_FLUXO": {"whatsapp": "imediato", "painel": true},
+      "CONFIRMAR": {"whatsapp": "imediato", "painel": "fila_de_decisao"}
+    },
+    "regras": [
+      {"id": "R_GUIA_D3", "nivel": "ATENCAO", "quando": "guia ABERTA vence em ate 3 dias corridos"},
+      {"id": "R_GUIA_D0", "nivel": "CRITICO", "quando": "guia sem comprovante vence hoje ou esta vencida"},
+      {"id": "R_COMPROVANTE_DIVERGENTE", "nivel": "CRITICO", "quando": "comprovante com valor, data ou beneficiario diferente da guia"},
+      {"id": "R_MINUTA_RODADAS", "nivel": "ATENCAO", "quando": "rodadas_minuta >= 3"},
+      {"id": "R_ASSINATURA_COM_PENDENCIA", "nivel": "CRITICO", "quando": "assinatura em ate 2 du com item do checklist ou guia em aberto"},
+      {"id": "R_VALIDADE_DOC", "nivel": "ATENCAO", "quando": "documento com validade vence antes da data de assinatura"},
+      {"id": "R_ASSINATURA_LEMBRETE", "nivel": "INFO", "quando": "1 du antes da assinatura", "whatsapp": "imediato"}
+    ],
+    "relatorio_diario": {"dias": "uteis", "horario": "16:00", "canais": ["whatsapp_advogado", "painel"], "conteudo": ["estado", "quem_age", "dias_uteis_parado", "documentos_pendentes", "guias_em_aberto_com_vencimento"]},
+    "deduplicacao": "caso + regra + item, uma vez por dia util, exceto CRITICO"
+  },
+  "checklist": {
+    "status_item": ["NAO_APLICAVEL", "PENDENTE", "ENVIADO", "RECUSADO", "ACEITO", "VENCIDO"],
+    "partes": [
+      {"id": "D01", "nome": "Certidao de casamento atualizada", "exigido": "sempre", "validade_dias": 90, "validade_referencia": "data_assinatura", "validade_confirmada": true},
+      {"id": "D02", "nome": "RG ou CNH - conjuge 1", "exigido": "sempre"},
+      {"id": "D03", "nome": "RG ou CNH - conjuge 2", "exigido": "sempre"},
+      {"id": "D04", "nome": "Comprovante de residencia - conjuge 1", "exigido": "sempre", "validade_dias": 90, "validade_confirmada": true},
+      {"id": "D05", "nome": "Comprovante de residencia - conjuge 2", "exigido": "sempre", "validade_dias": 90, "validade_confirmada": true},
+      {"id": "D06", "nome": "Certidao de nascimento do filho", "exigido": "por_filho_cadastrado"},
+      {"id": "D08", "nome": "Minuta da partilha de bens", "exigido": "se_houver_bens"}
+    ],
+    "subfluxo_certidao_casamento": {
+      "aplica_quando": "certidao pedida ao proprio cartorio",
+      "estados": ["SOLICITADA", "VALOR_INFORMADO", "PIX_RECEBIDO", "COMPROVANTE_ENVIADO", "CERTIDAO_RECEBIDA"],
+      "prazo_pagamento": "sem prazo; pendencia ate o comprovante (nao e guia)"
+    },
+    "bens": [
+      {"id": "B01", "tipo": "imovel", "documentos": ["matricula_atualizada", "iptu", "contrato_compra_venda_se_nao_registrado", "contrato_financiamento_se_financiado"]},
+      {"id": "B02", "tipo": "veiculo", "documentos": ["crv"]},
+      {"id": "B03", "tipo": "dinheiro", "documentos": ["extrato_ou_declaracao"]},
+      {"id": "B04", "tipo": "investimento", "documentos": ["extrato_posicao"]},
+      {"id": "B05", "tipo": "participacao_societaria_ou_acoes", "documentos": ["contrato_social_atualizado_ou_extrato_corretora"]},
+      {"id": "B06", "tipo": "joias_ou_arte", "documentos": ["descricao_e_avaliacao_ou_nota"]}
+    ],
+    "validacao_bens": "cada bem cadastrado tem ao menos um documento enviado e aparece na minuta da partilha (D08)"
+  },
+  "guia": {
+    "campos": ["tipo", "valor", "vencimento", "mensagem_origem", "status"],
+    "tipos": ["EMOLUMENTOS", "ITCMD", "ITBI", "OUTRA"],
+    "status": ["ABERTA", "COMPROVANTE_ENVIADO", "CONFERIDA", "DIVERGENTE", "VENCIDA"],
+    "conferencia": "valor do comprovante igual ao da guia e pagamento ate o vencimento"
+  }
+}

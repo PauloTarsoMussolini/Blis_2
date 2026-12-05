@@ -1,0 +1,223 @@
+{
+  "voz": "Microsoft Maria",
+  "velocidade": 1,
+  "pronuncia": {
+    "WhatsApp": "uótsap",
+    "Bedrock": "Bédrók",
+    "checklist": "tchéquilist",
+    "AWS": "A W S",
+    "16h": "dezesseis horas",
+    "R$ 180,00": "cento e oitenta reais"
+  },
+  "cenas": [
+    {
+      "id": "c01",
+      "visual": "card_problema",
+      "frases": [
+        "Um divórcio consensual em cartório parece simples.",
+        "Mas são quinze etapas, vários documentos e guias com data de vencimento.",
+        "E tudo é combinado por mensagens de WhatsApp."
+      ]
+    },
+    {
+      "id": "c02",
+      "visual": "card_dor",
+      "frases": [
+        "Uma mensagem curta passa despercebida.",
+        "Um documento é recusado e ninguém percebe.",
+        "Um comprovante sai com o valor errado, e a escritura atrasa semanas."
+      ]
+    },
+    {
+      "id": "c03",
+      "visual": "card_solucao",
+      "frases": [
+        "Apresentamos a Minuta Certa.",
+        "Um agente que lê a conversa entre o advogado e o cartório, sem nunca escrever ao cartório.",
+        "E que mantém o caso organizado sozinho."
+      ]
+    },
+    {
+      "id": "c04",
+      "visual": "captura",
+      "frases": [
+        {
+          "texto": "Quando o cartório manda a lista de documentos em texto livre, o agente monta o checklist na hora.",
+          "img": "01_checklist_montado.jpg",
+          "destaque": [
+            14,
+            425,
+            439,
+            666
+          ]
+        },
+        {
+          "texto": "E acompanha o que foi entregue, aceito ou recusado.",
+          "img": "01_checklist_montado.jpg",
+          "destaque": [
+            485,
+            213,
+            1022,
+            355
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "visual": "captura",
+      "frases": [
+        {
+          "texto": "Se a mensagem é ambígua, como um simples “pode seguir”, o agente não adivinha.",
+          "img": "02_pode_seguir_confirmar.jpg",
+          "destaque": [
+            14,
+            515,
+            439,
+            666
+          ]
+        },
+        {
+          "texto": "Ele pergunta ao advogado, que confirma com um toque.",
+          "img": "02_pode_seguir_confirmar.jpg",
+          "destaque": [
+            1068,
+            208,
+            1473,
+            366
+          ]
+        },
+        {
+          "texto": "Confirmado, o checklist fecha com todos os documentos aceitos.",
+          "img": "03_checklist_aceito.jpg",
+          "destaque": [
+            485,
+            215,
+            1022,
+            496
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "visual": "captura",
+      "frases": [
+        {
+          "texto": "As guias chegam como imagem.",
+          "img": "05_guia_ampliada.jpg",
+          "destaque": [
+            307,
+            359,
+            999,
+            430
+          ]
+        },
+        {
+          "texto": "O agente de IA, no Amazon Bedrock, lê o tipo, o valor e o vencimento.",
+          "img": "04_guias_lidas_da_imagem.jpg",
+          "destaque": [
+            14,
+            561,
+            439,
+            666
+          ]
+        },
+        {
+          "texto": "O único prazo do processo é esse: o vencimento de cada guia.",
+          "img": "04_guias_lidas_da_imagem.jpg",
+          "destaque": [
+            485,
+            214,
+            1022,
+            406
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "visual": "captura",
+      "frases": [
+        {
+          "texto": "Quando o comprovante não bate com a guia, o alerta é crítico.",
+          "img": "07_alerta_critico.jpg",
+          "destaque": [
+            1068,
+            651,
+            1460,
+            777
+          ],
+          "cor": "#c62828"
+        },
+        {
+          "texto": "Aqui, os dígitos foram invertidos: R$ 180,00 de diferença.",
+          "img": "07_alerta_critico.jpg",
+          "destaque": [
+            499,
+            285,
+            1008,
+            335
+          ],
+          "cor": "#c62828"
+        },
+        {
+          "texto": "A guia continua em aberto até o pagamento certo.",
+          "img": "07_alerta_critico.jpg",
+          "destaque": [
+            499,
+            285,
+            1008,
+            335
+          ],
+          "cor": "#c62828"
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "visual": "captura",
+      "frases": [
+        {
+          "texto": "Todo dia, às 16h, o advogado recebe um relatório no próprio WhatsApp.",
+          "img": "06_relatorio_16h.jpg",
+          "destaque": [
+            1068,
+            352,
+            1473,
+            596
+          ]
+        },
+        {
+          "texto": "Guias conferidas, assinatura agendada, lembrete na véspera.",
+          "img": "08_guias_conferidas_assinatura.jpg",
+          "destaque": [
+            485,
+            214,
+            1022,
+            406
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "visual": "card_arquitetura",
+      "frases": [
+        "A IA só lê e classifica.",
+        "Quem decide etapa, prazo e alerta é um motor de regras auditável.",
+        "Cada mudança fica registrada com a mensagem que a causou.",
+        "Tudo roda na AWS, com o agente de IA no Amazon Bedrock."
+      ]
+    },
+    {
+      "id": "c10",
+      "visual": "card_fim",
+      "frases": [
+        "Menos prazo perdido.",
+        "Mais escrituras assinadas.",
+        "Minuta Certa."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de governança · demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a live pitch, calm and legible on a projector
+   IDEA the lawyer's desk: the cartório chat on the left, the case file in the middle, the agent's alerts on the right
+   PICTURE the three working panes themselves, with the case moving through its stages
+   COLOUR white ground, stamp blue #2a2f9e bar, wine #9a1f45 for the lawyer, vermilion #c2410c for the agent
+   TYPE Source Serif 4 for titles, Public Sans for everything else
+   LAYOUT three columns above 1200px, two chats over the case file down to 760px, stacked below */
+:root{--bg:#ffffff;--soft:#f3f4f8;--ink:#15171f;--mute:#5a5f6e;--rule:#dcdfe7;--band:#2a2f9e;--cart:#3238b5;--adv:#9a1f45;--agt:#c2410c;--ok:#1d7a52;--amb:#9a6700}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Public Sans',system-ui,sans-serif;display:flex;flex-direction:column}
+button,select,input,textarea{font:inherit}
+.top{background:var(--band);color:#fff;padding:12px max(2vw,14px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.top h1{font:600 clamp(20px,2.2vw,26px)/1.1 'Source Serif 4',Georgia,serif;margin:0;letter-spacing:-.01em}
+.top p{margin:0;font-size:14px;color:#dfe2ff;flex:1 1 380px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px max(2vw,14px);border-bottom:1px solid var(--rule);background:var(--soft)}
+.clock{font:700 20px/1 'Public Sans',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step{font-size:14px;color:var(--mute);white-space:nowrap}
+.note{flex:1 1 260px;font-size:14px;color:var(--ink)}
+.btn{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8ea0ff;outline-offset:1px}
+.btn.pri{background:var(--band);border-color:var(--band);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mode{display:flex;gap:8px;align-items:center;font-size:14px}
+.mode select,.mode input{min-height:40px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;background:#fff;font-size:15px}
+.mode input{width:150px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);display:inline-block}
+.dot.on{background:var(--ok)}.dot.off{background:var(--amb)}
+main{flex:1;display:grid;gap:0;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"conv pan adv"}
+@media(max-width:1200px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"conv adv" "pan pan"}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"conv" "adv" "pan"}}
+.pane{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--rule)}
+#conv{grid-area:conv}#adv{grid-area:adv;border-right:0}#pan{grid-area:pan;background:var(--soft)}
+@media(min-width:1201px){.pane{height:calc(100vh - var(--topo,120px))}}
+@media(max-width:1200px){html,body{height:auto}main{flex:none}#conv,#adv{height:68vh}#pan{border-top:1px solid var(--rule)}#pan .pbody{overflow:visible}}
+.ph{padding:12px 16px;border-bottom:1px solid var(--rule)}
+.ph h2{margin:0;font:600 19px/1.2 'Source Serif 4',Georgia,serif}
+.ph p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.msgs{flex:1;overflow-y:auto;padding:14px 14px 20px;display:flex;flex-direction:column;gap:10px}
+.chatbg{background:#eef0f6}
+.m{max-width:86%;padding:9px 12px 6px;border-radius:12px;background:#fff;border:1px solid var(--rule);align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.m.a{align-self:flex-end;background:#fbeef2;border-color:#efc9d5}
+.m .who{font-size:13px;font-weight:700;color:var(--cart)}
+.m.a .who{color:var(--adv)}
+.m .tx{white-space:pre-line;overflow-wrap:anywhere}
+.m time{display:block;text-align:right;font-size:12px;color:var(--mute)}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.file{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--rule)}
+.thumbs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.thumbs button{padding:0;border:1px solid var(--rule);border-radius:6px;background:#fff;cursor:zoom-in}
+.thumbs img{display:block;width:120px;height:auto;border-radius:5px}
+.read{align-self:stretch;font-size:13px;color:var(--ink);border-left:3px solid var(--agt);padding:4px 10px;background:#fff6f0;border-radius:0 8px 8px 0}
+.read b{color:var(--agt)}
+.read.wait{color:var(--mute);border-left-color:var(--rule);background:transparent}
+.read .ev{display:block}
+.read .warn{color:var(--amb)}
+.al{align-self:flex-start;max-width:92%;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:9px 12px 6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-bottom:4px;color:#fff;background:var(--mute)}
+.tag.CRITICO{background:#b42318}.tag.ATENCAO{background:var(--amb)}.tag.DESVIO_FLUXO{background:#6b3fa0}.tag.CONFIRMAR{background:var(--cart)}.tag.INFO{background:var(--ok)}.tag.REL{background:var(--ink)}
+.al.CRITICO{border-color:#f1b4ae;background:#fff4f3}
+.al .tx{white-space:pre-line}
+.yn{display:flex;gap:8px;margin:8px 0 4px}
+.yn .btn{min-height:36px}
+.answered{font-size:13px;color:var(--mute);margin-top:4px}
+.empty{color:var(--mute);font-size:14px;text-align:center;margin:auto 0;padding:20px}
+form.comp{border-top:1px solid var(--rule);padding:10px;display:grid;gap:8px;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;background:#fff}
+form.comp select,form.comp textarea{border:1px solid var(--rule);border-radius:8px;padding:8px;font-size:16px;background:#fff}
+form.comp textarea{resize:vertical;min-height:42px;max-height:120px}
+form.comp .row2{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+form.comp .row2 select{font-size:14px;padding:4px 6px}
+.pbody{flex:1;overflow-y:auto;padding:14px 16px 24px;display:grid;gap:16px;align-content:start}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.now .st{font:600 clamp(24px,2.4vw,32px)/1.05 'Source Serif 4',Georgia,serif}
+.now .meta{font-size:14px;color:var(--mute)}
+.who-pill{font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;font-size:14px;border:1.5px solid}
+.who-pill.A{color:var(--adv);border-color:var(--adv)}.who-pill.C{color:var(--cart);border-color:var(--cart)}.who-pill.M{color:var(--mute);border-color:var(--rule)}
+.trail{display:grid;gap:8px}
+.ph-row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;align-items:start}
+.ph-row>span{font-size:13px;color:var(--mute);padding-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);background:#fff;white-space:nowrap}
+.chip.v{color:var(--ink);background:var(--soft)}
+.chip.cur{background:var(--band);border-color:var(--band);color:#fff;font-weight:700}
+@media(max-width:520px){.ph-row{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#guias{overflow-x:auto}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+ul.ck li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pill{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.pill.PENDENTE{background:#fff3d6;color:var(--amb)}.pill.ENVIADO{background:#e6e9ff;color:var(--cart)}.pill.RECUSADO,.pill.DIVERGENTE,.pill.VENCIDA{background:#fde4e1;color:#b42318}.pill.ACEITO,.pill.CONFERIDA{background:#ddf3e8;color:var(--ok)}.pill.ABERTA{background:#fff3d6;color:var(--amb)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.tl{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}
+ol.tl li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px}
+ol.tl time{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.tl .estado{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.small{font-size:13px;color:var(--mute)}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(92vw,980px)}
+dialog img{display:block;max-width:100%;height:auto}
+dialog::backdrop{background:rgba(10,12,30,.6)}
+dialog form{position:absolute;top:8px;right:8px}
+@media(prefers-reduced-motion:no-preference){.fresh{animation:pop .45s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top" id="topo">
+ <h1>Agente de governança · divórcio extrajudicial</h1>
+ <p>Demonstração com caso fictício. O canal de WhatsApp é simulado; a leitura das mensagens é feita ao vivo por um agente de IA no Amazon Bedrock. O agente nunca escreve ao cartório.</p>
+</header>
+<div class="bar" id="bar">
+ <span class="clock" id="clock">—</span>
+ <span class="step" id="step">—</span>
+ <span class="note" id="note"></span>
+ <button class="btn pri" id="next" type="button" disabled>Próximo passo ▶</button>
+ <button class="btn" id="rel" type="button">Relatório das 16h agora</button>
+ <button class="btn" id="reset" type="button">Reiniciar</button>
+ <span class="mode"><span class="dot" id="dot"></span>
+  <label for="modo" class="small">IA</label>
+  <select id="modo"><option value="vivo">Ao vivo (Bedrock)</option><option value="gravado">Respostas gravadas</option></select>
+  <input id="chave" type="password" placeholder="Chave da demo" autocomplete="off" aria-label="Chave da demonstração">
+ </span>
+</div>
+<main>
+ <section class="pane" id="conv" aria-label="Conversa com o cartório">
+  <div class="ph"><h2>Conversa com o cartório</h2><p>Cartório Exemplo, 2º Registro Civil (fictício) · o agente só lê</p></div>
+  <div class="msgs chatbg" id="convMsgs" aria-live="polite"></div>
+  <form class="comp" id="comp" autocomplete="off">
+   <select id="cAutor" aria-label="Autor"><option value="cartorio">Cartório</option><option value="advogado">Advogado</option></select>
+   <textarea id="cTexto" rows="1" placeholder="Escreva uma mensagem para o agente interpretar" aria-label="Mensagem"></textarea>
+   <button class="btn pri" type="submit" id="cEnviar">Enviar</button>
+   <div class="row2"><label for="cAnexo">Anexo fictício</label><select id="cAnexo"><option value="">nenhum</option></select><span id="cAviso"></span></div>
+  </form>
+ </section>
+ <section class="pane" id="pan" aria-label="Painel do caso">
+  <div class="ph"><h2>Painel do caso <span id="casoId"></span></h2><p id="casoPartes"></p></div>
+  <div class="pbody">
+   <div class="card now"><div><h3>Etapa atual</h3><div class="st" id="nowSt">—</div><div class="meta" id="nowMeta"></div></div><span class="who-pill" id="nowWho"></span></div>
+   <div class="card"><h3>Fluxo</h3><div class="trail" id="trail"></div></div>
+   <div class="two">
+    <div class="card"><h3>Checklist de documentos</h3><ul class="ck" id="ck"></ul></div>
+    <div class="card"><h3>Guias e pagamentos</h3><div id="guias"></div><p class="small" id="orc"></p></div>
+   </div>
+   <div class="card"><h3>Linha do tempo</h3><ol class="tl" id="tl"></ol></div>
+   <div class="acts"><button class="btn" id="concluir" type="button">Marcar escritura assinada</button></div>
+  </div>
+ </section>
+ <section class="pane" id="adv" aria-label="WhatsApp do advogado">
+  <div class="ph"><h2>Você · advogado</h2><p>Chat com o agente: alertas, confirmações e relatório das 16h</p></div>
+  <div class="msgs chatbg" id="advMsgs" aria-live="polite"></div>
+ </section>
+</main>
+<dialog id="zoom"><form method="dialog"><button class="btn" aria-label="Fechar">Fechar</button></form><img id="zoomImg" alt=""></dialog>
+<script src="motor.js"></script>
+<script>
+{
+const M = window.Motor;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const NIVEL = { CRITICO: 'Crítico', ATENCAO: 'Atenção', DESVIO_FLUXO: 'Desvio de fluxo', CONFIRMAR: 'Confirmar', INFO: 'Lembrete', REL: 'Relatório 16h' };
+const STATUS = { PENDENTE: 'Pendente', ENVIADO: 'Enviado', RECUSADO: 'Recusado', ACEITO: 'Aceito', NAO_PEDIDO: 'Não pedido', ABERTA: 'Em aberto', CONFERIDA: 'Conferida', DIVERGENTE: 'Divergente', VENCIDA: 'Vencida' };
+const IMAGENS = ['anexos/guia_itcmd.png', 'anexos/guia_emolumentos.png', 'anexos/comprovante_itcmd_errado.png', 'anexos/comprovante_itcmd.png', 'anexos/comprovante_emolumentos.png'];
+
+let roteiro = null, gravadas = {}, caso = null, idx = 0, ocupado = false, livre = 0;
+const guardar = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* sem storage */ } };
+const ler = k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } };
+
+function ajustarAltura() { document.documentElement.style.setProperty('--topo', ($('topo').offsetHeight + $('bar').offsetHeight) + 'px'); }
+
+function modoVivo() { return $('modo').value === 'vivo' && $('chave').value.trim() !== ''; }
+function atualizarModo() {
+  const vivo = modoVivo();
+  $('dot').className = 'dot ' + (vivo ? 'on' : 'off');
+  $('chave').hidden = $('modo').value !== 'vivo';
+  $('cAviso').textContent = vivo ? '' : 'Mensagens livres precisam da IA ao vivo.';
+  $('cEnviar').disabled = !vivo || ocupado;
+  guardar('modo', $('modo').value); guardar('chave', $('chave').value);
+}
+
+function rolar(el) { el.scrollTop = el.scrollHeight; }
+
+function addConv(passo, msgId) {
+  const d = M.parseQuando(passo.quando);
+  const div = document.createElement('div');
+  div.className = 'm fresh ' + (passo.autor === 'advogado' ? 'a' : 'c');
+  const files = (passo.arquivos || []).map(f => `<span class="file">${esc(f)}</span>`).join('');
+  const thumbs = (passo.imagens || []).map(src => `<button type="button" data-src="${esc(src)}" aria-label="Ampliar ${esc(src.split('/').pop())}"><img src="${esc(src)}" alt="${esc(src.split('/').pop())}"></button>`).join('');
+  div.innerHTML = `<div class="who">${passo.autor === 'advogado' ? 'Advogado' : 'Cartório'}</div><div class="tx">${esc(passo.texto)}</div>${files ? `<div class="files">${files}</div>` : ''}${thumbs ? `<div class="thumbs">${thumbs}</div>` : ''}<time>${esc(M.diaBR(d))} ${esc(M.horaBR(d))}</time>`;
+  const leitura = document.createElement('div');
+  leitura.className = 'read wait'; leitura.id = 'read-' + msgId; leitura.textContent = 'Agente lendo a mensagem…';
+  const box = $('convMsgs'); box.querySelector('.empty')?.remove();
+  box.append(div, leitura); rolar(box);
+  return leitura;
+}
+
+function mostrarLeitura(el, res, origem) {
+  el.className = 'read fresh';
+  const ms = res._meta && res._meta.ms ? ` em ${(res._meta.ms / 1000).toFixed(1).replace('.', ',')} s` : '';
+  const evs = (res.eventos || []).map(e => {
+    const pct = Math.round((e.certeza || 0) * 100);
+    const extra = e.guia ? ` · ${e.guia.tipo} ${M.reais(e.guia.valor)}, vence ${e.guia.vencimento}` : e.comprovante ? ` · ${e.comprovante.guia_tipo || ''} ${e.comprovante.valor != null ? M.reais(e.comprovante.valor) : ''}, pago ${e.comprovante.data_pagamento || '?'}` : e.itens && e.itens.length ? ` · ${e.itens.length} ${e.itens.length === 1 ? 'item' : 'itens'}` : e.valor ? ` · ${M.reais(e.valor)}` : e.data_hora ? ` · ${e.data_hora}` : '';
+    return `<span class="ev">→ ${esc(M.NOMES_EV[e.tipo] || e.tipo)}${esc(extra)} <span class="${pct < M.LIMIAR * 100 ? 'warn' : ''}">(${pct}%)</span></span>`;
+  }).join('');
+  el.innerHTML = `<b>Agente leu${esc(ms)}</b>${origem === 'gravada' ? ' · resposta gravada' : origem === 'reserva' ? ' · <span class="warn">IA indisponível, usando resposta gravada</span>' : ''}: ${esc(res.resumo || '')}${evs}`;
+}
+
+function addAlertas(lista) {
+  const box = $('advMsgs');
+  lista.forEach(a => {
+    if (a.nivel === 'INFO' && !a.whatsapp) return; // INFO só no relatório
+    box.querySelector('.empty')?.remove();
+    const div = document.createElement('div');
+    div.className = 'al fresh ' + a.nivel;
+    let yn = '';
+    if (a.nivel === 'CONFIRMAR' && a.pendente) yn = `<div class="yn" data-p="${a.pendente}"><button type="button" class="btn" data-r="1">1 · Sim</button><button type="button" class="btn" data-r="0">2 · Não</button></div>`;
+    div.innerHTML = `<span class="tag ${esc(a.nivel)}">${esc(NIVEL[a.nivel] || a.nivel)}</span><div class="tx">${esc(a.texto)}</div>${yn}<time>${esc(M.diaBR(a.quando))} ${esc(M.horaBR(a.quando))}</time>`;
+    box.append(div);
+  });
+  rolar(box);
+}
+
+function addRelatorio() {
+  const box = $('advMsgs'); box.querySelector('.empty')?.remove();
+  const div = document.createElement('div');
+  div.className = 'al fresh';
+  div.innerHTML = `<span class="tag REL">Relatório 16h</span><div class="tx">${esc(M.relatorio(caso))}</div><time>${esc(M.diaBR(caso.agora))} ${esc(M.horaBR(caso.agora))}</time>`;
+  box.append(div); rolar(box);
+}
+
+function render() {
+  const e = M.POR_ID[caso.estado];
+  $('clock').textContent = M.relogioBR(caso.agora);
+  const total = roteiro.passos.length;
+  $('step').textContent = idx < total ? `Passo ${idx + 1} de ${total}` : 'Fim do roteiro';
+  const prox = roteiro.passos[idx];
+  $('note').textContent = prox ? (prox.nota || (prox.tipo === 'relogio' ? `Avançar o relógio para ${prox.quando.slice(8, 10)}/${prox.quando.slice(5, 7)} ${prox.quando.slice(11)}` : `Próxima: mensagem ${prox.autor === 'advogado' ? 'do advogado' : 'do cartório'}`)) : 'Roteiro concluído. Você pode continuar com mensagens livres.';
+  $('nowSt').textContent = e.nome;
+  $('nowMeta').textContent = `${e.passo} · desde ${M.relogioBR(caso.entrada)}`;
+  const who = $('nowWho'); who.className = 'who-pill ' + e.quem; who.textContent = e.quem === 'A' ? 'Advogado age' : e.quem === 'C' ? 'Cartório age' : 'Sem ação pendente';
+  $('trail').innerHTML = M.FASES.map((f, i) => `<div class="ph-row"><span>${esc(f)}</span><div class="chips">${M.ESTADOS.filter(s => s.fase === i).map(s => `<span class="chip ${s.id === caso.estado ? 'cur' : caso.visitados.includes(s.id) ? 'v' : ''}">${esc(s.nome)}</span>`).join('')}</div></div>`).join('');
+  $('ck').innerHTML = caso.catalogo.map(i => { const st = caso.checklist[i.id] || 'NAO_PEDIDO'; return `<li><span>${esc(i.nome)}</span><span class="pill ${st}">${esc(STATUS[st])}</span></li>`; }).join('');
+  $('guias').innerHTML = caso.guias.length
+    ? `<table><thead><tr><th>Guia</th><th class="n">Valor</th><th class="n">Vence</th><th>Status</th></tr></thead><tbody>${caso.guias.map(g => `<tr><td>${esc(g.tipo)}</td><td class="n">${esc(M.reais(g.valor))}</td><td class="n">${esc(g.vencimento.slice(0, 5))}</td><td><span class="pill ${g.status}">${esc(STATUS[g.status])}</span>${g.status === 'DIVERGENTE' && g.pago ? `<div class="small">pago ${esc(M.reais(g.pago.valor))}</div>` : ''}</td></tr>`).join('')}</tbody></table>`
+    : '<p class="small">Nenhuma guia recebida ainda. Só as guias têm prazo: o vencimento lido de cada uma.</p>';
+  $('orc').textContent = caso.orcamento ? `Orçamento informado: ${M.reais(caso.orcamento)} de emolumentos.` : '';
+  $('tl').innerHTML = caso.linha.slice(-12).reverse().map(l => `<li><time>${esc(M.diaBR(l.quando))} ${esc(M.horaBR(l.quando))}</time><span class="${l.tipo === 'estado' ? 'estado' : ''}">${esc(l.texto)}</span></li>`).join('') || '<li><span class="small">Nada ainda.</span></li>';
+  $('concluir').disabled = caso.estado !== 'ASSINATURA_AGENDADA';
+  $('next').disabled = ocupado || idx >= roteiro.passos.length;
+  atualizarModo();
+}
+
+function paraBase64(buf) { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+async function carregarImagens(lista) {
+  return Promise.all((lista || []).map(async src => ({ nome: src.split('/').pop(), formato: 'png', base64: paraBase64(await (await fetch(src)).arrayBuffer()) })));
+}
+
+async function interpretar(passo, chaveGravada) {
+  if (!modoVivo()) {
+    if (chaveGravada && gravadas[chaveGravada]) return [gravadas[chaveGravada], 'gravada'];
+    throw new Error('Sem resposta gravada para esta mensagem. Use a IA ao vivo.');
+  }
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 28000);
+  try {
+    const corpo = { contexto: M.contexto(caso), mensagem: M.montarMensagem(passo, await carregarImagens(passo.imagens)) };
+    const r = await fetch('/api/interpretar', { method: 'POST', headers: { 'content-type': 'application/json', 'x-demo-key': $('chave').value.trim() }, body: JSON.stringify(corpo), signal: ctrl.signal });
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(res.erro || `HTTP ${r.status}`);
+    return [res, 'vivo'];
+  } catch (err) {
+    if (chaveGravada && gravadas[chaveGravada]) return [gravadas[chaveGravada], 'reserva'];
+    throw err;
+  } finally { clearTimeout(t); }
+}
+
+async function processarMensagem(passo, msgId, chaveGravada) {
+  addAlertas(M.avancarRelogio(caso, passo.quando));
+  const leitura = addConv(passo, msgId);
+  render();
+  try {
+    const [res, origem] = await interpretar(passo, chaveGravada);
+    mostrarLeitura(leitura, res, origem); rolar($('convMsgs'));
+    addAlertas(M.aplicarResultado(caso, res, msgId));
+  } catch (err) {
+    leitura.className = 'read'; leitura.innerHTML = `<b>Não consegui ler esta mensagem:</b> ${esc(err.message)}`;
+  }
+}
+
+async function proximo() {
+  if (!caso || ocupado || idx >= roteiro.passos.length) return;
+  ocupado = true; render();
+  const p = roteiro.passos[idx];
+  try {
+    if (p.tipo === 'relogio') {
+      addAlertas(M.avancarRelogio(caso, p.quando));
+      if (p.quando.endsWith('16:00')) addRelatorio();
+    } else {
+      await processarMensagem(p, p.id, p.id);
+    }
+    idx++;
+  } finally { ocupado = false; render(); }
+}
+
+async function enviarLivre(ev) {
+  ev.preventDefault();
+  const texto = $('cTexto').value.trim();
+  if (!caso || !texto || ocupado || !modoVivo()) return;
+  ocupado = true; render();
+  const d = new Date(caso.agora.getTime() + 5 * 60000);
+  const pad = n => String(n).padStart(2, '0');
+  const anexo = $('cAnexo').value;
+  const passo = { autor: $('cAutor').value, texto, quando: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`, imagens: anexo ? [anexo] : [] };
+  try { await processarMensagem(passo, 'livre-' + (++livre), null); $('cTexto').value = ''; $('cAnexo').value = ''; }
+  finally { ocupado = false; render(); }
+}
+
+function reiniciar() {
+  caso = M.novoCaso(roteiro); idx = 0; livre = 0;
+  $('convMsgs').innerHTML = '<p class="empty">Clique em “Próximo passo” para a primeira mensagem do caso.</p>';
+  $('advMsgs').innerHTML = '<p class="empty">Aqui chegam só os alertas e o relatório das 16h. Nada é enviado ao cartório.</p>';
+  render();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.yn button');
+  if (b) {
+    const box = b.closest('.yn'); const sim = b.dataset.r === '1';
+    const novos = M.responder(caso, Number(box.dataset.p), sim);
+    box.outerHTML = `<div class="answered">Você respondeu: ${sim ? 'sim' : 'não'}</div>`;
+    addAlertas(novos); render(); return;
+  }
+  const t = e.target.closest('.thumbs button');
+  if (t) { $('zoomImg').src = t.dataset.src; $('zoomImg').alt = t.getAttribute('aria-label'); $('zoom').showModal(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'n') { e.preventDefault(); proximo(); }
+});
+$('next').addEventListener('click', proximo);
+$('reset').addEventListener('click', reiniciar);
+$('rel').addEventListener('click', () => { addRelatorio(); });
+$('concluir').addEventListener('click', () => { addAlertas(M.concluir(caso)); render(); });
+$('comp').addEventListener('submit', enviarLivre);
+$('modo').addEventListener('change', atualizarModo);
+$('chave').addEventListener('input', atualizarModo);
+window.addEventListener('resize', ajustarAltura);
+
+async function iniciar() {
+  $('cAnexo').insertAdjacentHTML('beforeend', IMAGENS.map(s => `<option value="${esc(s)}">${esc(s.split('/').pop())}</option>`).join(''));
+  $('modo').value = ler('modo') || 'vivo'; $('chave').value = ler('chave');
+  roteiro = await (await fetch('roteiro.json')).json();
+  try { gravadas = await (await fetch('respostas_gravadas.json')).json(); } catch (e) { gravadas = {}; }
+  $('casoId').textContent = '· ' + roteiro.caso.id;
+  $('casoPartes').textContent = `${roteiro.caso.partes} · bens: ${roteiro.caso.bens.map(b => b.descricao).join('; ')}`;
+  ajustarAltura(); reiniciar();
+}
+iniciar().catch(err => { $('note').textContent = 'Erro ao carregar o roteiro: ' + err.message; });
+}
+</script>
+</body>
+</html>

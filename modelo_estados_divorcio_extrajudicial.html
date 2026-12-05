@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo do divórcio extrajudicial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical spec for the hackathon team, calm and exact
+   IDEA a notarial register sheet: white paper, stamp-ink blue for the cartório, wine for the lawyer
+   PICTURE swimlane of the 19 states, ball passing between advogado and cartório, loops drawn sideways
+   COLOUR white ground, stamp blue #3238b5 band, wine #9a1f45 lawyer, vermilion #d9480f for the agent and alerts
+   TYPE Source Serif 4 for titles, Public Sans for text
+   LAYOUT title band; diagram left with sticky legend and governance figure right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1118);--ink:light-dark(#15171f,#eceef4);--mute:light-dark(#575c6b,#a6abbb);--rule:light-dark(#dcdfe7,#2b2f3d);--cart:light-dark(#3238b5,#a3a8ff);--adv:light-dark(#9a1f45,#ff93b4);--agt:light-dark(#c2410c,#ff9d60);--band:light-dark(#2a2f9e,#1b1e55);--soft:light-dark(#f4f5fa,#171a24)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font-size:17px;margin:26px 0 8px}
+.lede{font-size:18px;max-width:62ch;margin:16px 0 0;color:#e6e8ff}
+.draft{display:inline-block;margin:0 0 18px;padding:4px 10px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:13px;color:#fff}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px}
+nav a{color:var(--cart);text-decoration:none;font-weight:600;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.first{display:grid;gap:28px 40px}
+@media(min-width:700px){.first{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+@media(min-width:900px){aside.side{position:sticky;top:16px;align-self:start}}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:62ch}
+#flow,#gov{width:100%}
+#flow svg,#gov svg{display:block}
+svg text{font-family:'Public Sans',system-ui,sans-serif;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text.nt{stroke:none}
+.key{display:grid;gap:8px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.key li{display:flex;gap:10px;align-items:center}
+.sw{flex:none;width:28px;height:14px;border-radius:4px;border:1.5px solid}
+.sw.a{border-color:var(--adv);background:color-mix(in srgb,var(--adv) 12%,var(--bg))}
+.sw.c{border-color:var(--cart);background:color-mix(in srgb,var(--cart) 12%,var(--bg))}
+.sw.g{border:0;height:3px;background:var(--agt)}
+.side h3{margin-top:0}
+dl.rules{margin:18px 0 0;font-size:15px}
+dl.rules dt{font-weight:700;margin-top:10px}
+dl.rules dd{margin:2px 0 0;color:var(--ink)}
+section.band{border-top:1px solid var(--rule)}
+.intro{max-width:70ch;margin:0 0 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{white-space:nowrap}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--mute)}
+td b{display:block;font-weight:600}
+.who{font-weight:600;white-space:nowrap}
+.who.a{color:var(--adv)}
+.who.c{color:var(--cart)}
+.who.g{color:var(--agt)}
+.cols{display:grid;gap:28px 40px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+ol.rl{padding-left:22px;margin:0;max-width:72ch}
+ol.rl li{margin-bottom:8px}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px;padding:0;list-style:none}
+.route li{padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--rule);font-size:14px;white-space:nowrap}
+.route li+li::before{content:"→";margin-right:8px;color:var(--mute)}
+.route.st li+li::before{content:none}
+.chat{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.chat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.msg{background:var(--soft);border:1px solid var(--rule);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px}
+.msg p{margin:0 0 6px}
+.msg .lv{font-weight:700;color:var(--agt)}
+.msg time{display:block;text-align:right;font-size:13px;color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+ul.plain{margin:0;padding-left:20px;max-width:72ch}
+ul.plain li{margin-bottom:6px}
+.warn{padding:12px 16px;background:color-mix(in srgb,var(--agt) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--agt) 40%,var(--bg));border-radius:10px;max-width:72ch;margin:0 0 18px}
+footer.band{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <p class="draft">Rascunho v0.3 · 5 dez. 2026 · tabela de autorização com campos pendentes</p>
+  <h1>Divórcio extrajudicial: 19 estados, prazo só nas guias e alertas só para o advogado</h1>
+  <p class="lede">O agente lê a conversa entre advogado e cartório no WhatsApp, identifica em que estado o caso está e avisa o advogado, pelo WhatsApp e pelo painel, quando um documento falta, uma guia está para vencer ou uma leitura precisa de confirmação. Às 16h manda o relatório do dia. Ele nunca escreve ao cartório.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="Seções">
+ <a href="#fluxo">Fluxo</a><a href="#estados">Estados</a><a href="#alertas">Alertas</a><a href="#checklist">Checklist</a><a href="#guias">Guias</a><a href="#autorizacao">Autorização</a><a href="#painel-caso">Painel</a><a href="#em-aberto">Em aberto</a>
+</nav>
+
+<main>
+<div class="band" id="fluxo">
+ <div class="wrap first">
+  <figure>
+   <div id="flow" role="img" aria-label="Diagrama de estados: o caso passa alternadamente entre advogado e cartório, do caso aberto à escritura assinada, com voltas na análise de documentos, na revisão da minuta e na escolha da data."></div>
+   <figcaption>O caso desce pela folha e troca de coluna a cada vez que muda quem precisa agir. As setas laterais são as voltas: documentos pendentes, ajustes da minuta e recusa de data. Cada caixa mostra o passo do documento original (P1–P15). Só as guias têm prazo. Em qualquer estado o advogado pode suspender ou cancelar o caso pelo painel.</figcaption>
+  </figure>
+  <aside class="side">
+   <h3>Como ler</h3>
+   <ul class="key">
+    <li><span class="sw a"></span>Advogado precisa agir</li>
+    <li><span class="sw c"></span>Cartório precisa agir (o advogado decide se cobra)</li>
+    <li><span class="sw g"></span>Passagem decidida pela conferência do agente</li>
+   </ul>
+   <figure>
+    <div id="gov" role="img" aria-label="O agente só lê a conversa entre advogado e cartório e envia alertas apenas ao advogado; nunca escreve ao cartório."></div>
+    <figcaption>Quem fala com quem. No OpenBot, o chat do cartório fica em Read only; os alertas vão para o WhatsApp do advogado e para o painel.</figcaption>
+   </figure>
+   <dl class="rules">
+    <dt>Dúvida de leitura</dt><dd>O agente não muda o estado. Pergunta ao advogado no painel e no WhatsApp.</dd>
+    <dt>Rastreabilidade</dt><dd>Toda transição guarda a mensagem de origem (data, hora, autor) e se foi automática ou confirmada.</dd>
+    <dt>Conteúdo no WhatsApp</dt><dd>Caso, etapa, pendência, prazo e valor. Sem anexos e sem números de documentos pessoais; os detalhes ficam no painel.</dd>
+    <dt>Prazos</dt><dd>Só o pagamento das guias, pelo vencimento lido de cada guia. As demais etapas não têm prazo.</dd>
+    <dt>Relatório</dt><dd>Todo dia útil às 16h, no WhatsApp do advogado e no painel.</dd>
+   </dl>
+  </aside>
+ </div>
+</div>
+
+<section class="band" id="estados">
+ <div class="wrap">
+  <h2>Cada estado tem um dono; só as guias têm prazo</h2>
+  <p class="warn">Só o pagamento das guias tem prazo: o vencimento que o agente lê em cada guia enviada pelo cartório. As outras etapas não têm prazo e não geram alerta de atraso. O painel e o relatório das 16h mostram há quantos dias úteis o caso está parado, só como informação.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Estado</th><th>Passo</th><th>Quem age</th><th>O que falta para avançar</th></tr></thead>
+   <tbody id="tst"></tbody>
+  </table></div>
+  <div class="cols">
+   <div>
+    <h3>Regras de transição</h3>
+    <ol class="rl">
+     <li><b>Uma mensagem pode gerar mais de um evento.</b> “Segue OK na minuta, favor enviar as guias” aprova a minuta e pede as guias, nessa ordem.</li>
+     <li><b>Fora de ordem não é bloqueado, é sinalizado.</b> Pedir a minuta antes da documentação aprovada, ou o agendamento com guia em aberto, gera alerta de desvio de fluxo.</li>
+     <li><b>Documento pedido depois da aprovação</b> entra no checklist como pendência e marca o caso; a assinatura não é agendada sem alerta.</li>
+     <li><b>Voltas da minuta</b> são contadas; a partir da 3ª o advogado recebe alerta de atenção.</li>
+     <li><b>Ao entrar em um estado</b>, a data de entrada e o evento entram na linha do tempo.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Datas que geram aviso</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>Item</th><th>Regra</th><th>Aviso</th></tr></thead>
+     <tbody>
+      <tr><td><b>Guias</b></td><td>Vencimento impresso em cada guia; é o único prazo</td><td>Atenção a 3 dias; crítico no dia</td></tr>
+      <tr><td>Assinatura</td><td>Data e hora marcadas pelo cartório</td><td>Lembrete 1 dia útil antes; crítico com pendência a 2 dias úteis</td></tr>
+      <tr><td>Certidão de casamento</td><td>Emitida até 90 dias antes da assinatura</td><td>Atenção se perder a validade antes</td></tr>
+      <tr><td>Comprovante de residência</td><td>Emitido até 90 dias antes da assinatura</td><td>Atenção se perder a validade antes</td></tr>
+      <tr><td>Pagamento da certidão</td><td>Sem prazo; não é guia</td><td>Pendência no relatório até o comprovante</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">Validade de 90 dias confirmada pelo dev. Se o cartório informar outra na lista de documentos, vale a dele.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="alertas">
+ <div class="wrap">
+  <h2>Cinco níveis de alerta e um relatório às 16h</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Nível</th><th>Quando</th><th>WhatsApp</th><th>Painel</th></tr></thead>
+   <tbody id="tal"></tbody>
+  </table></div>
+  <p class="small">Relatório das 16h, todo dia útil, no WhatsApp do advogado e no painel: para cada caso ativo, estado, quem age, há quantos dias úteis está parado, documentos pendentes e guias em aberto com vencimento. O mesmo alerta (caso + regra + item) sai no máximo uma vez por dia útil, exceto o crítico.</p>
+  <div class="chat" aria-label="Exemplos de mensagens">
+   <div class="msg"><p><span class="lv">Relatório 16h</span> · 05/12</p><p><b>2026-014</b> Silva/Souza, 2º RCPN. Guias a pagar, quem age: você. ITCMD R$ 4.312,50 vence 10/12, sem comprovante. Emolumentos: conferida.</p><p><b>2026-021</b> Lima/Rocha, 1º RCPN. Minuta pedida, quem age: cartório, parado há 4 dias úteis.</p><time>16:00</time></div>
+   <div class="msg"><p><span class="lv">Crítico</span> · Caso 2026-014, guia ITCMD</p><p>R$ 4.312,50 vence hoje (05/12). Comprovante ainda não enviado.</p><time>08:02</time></div>
+   <div class="msg"><p><span class="lv">Confirmar</span> · Caso 2026-014</p><p>O cartório escreveu: “pode seguir”. Isso aprova a documentação?</p><p>Responda 1 = sim, 2 = não, ou confirme no painel.</p><time>14:37</time></div>
+  </div>
+  <p class="small">Mensagens de exemplo, com dados fictícios.</p>
+ </div>
+</section>
+
+<section class="band" id="checklist">
+ <div class="wrap">
+  <h2>O checklist vem da conversa, não de formulário</h2>
+  <p class="intro">O agente marca cada item pelos anexos e mensagens do advogado. Um item fica enviado quando o arquivo é identificado e aceito quando o cartório não o aponta como pendência na análise, ou o aprova. Itens condicionais entram conforme o cadastro do caso no painel.</p>
+  <ul class="route st" aria-label="Status de cada item"><li>Não aplicável</li><li>Pendente</li><li>Enviado</li><li>Recusado</li><li>Aceito</li><li>Vencido</li></ul>
+  <h3>Documentos das partes</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>ID</th><th>Documento</th><th>Quando é exigido</th><th>Validação automática</th></tr></thead>
+   <tbody id="tdoc"></tbody>
+  </table></div>
+  <p class="small">Escopo: só a partilha de bens. A certidão de nascimento entra porque consta da lista de documentos; guarda, visitas e alimentos ficam fora.</p>
+  <h3>Certidão de casamento pedida ao próprio cartório</h3>
+  <ul class="route"><li>Solicitada</li><li>Valor informado</li><li>PIX recebido</li><li>Comprovante enviado</li><li>Certidão recebida</li></ul>
+  <p class="small">O agente confere o valor do comprovante e alerta o advogado sempre que o próximo passo depende dele.</p>
+  <h3>Documentos dos bens, um bloco por bem cadastrado</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>ID</th><th>Tipo de bem</th><th>Documentos esperados</th></tr></thead>
+   <tbody id="tbem"></tbody>
+  </table></div>
+  <p class="small">Validação: cada bem cadastrado tem ao menos um documento enviado e aparece na minuta da partilha (D08).</p>
+ </div>
+</section>
+
+<section class="band" id="guias">
+ <div class="wrap cols">
+  <div>
+   <h2>Pagamento só conta quando o comprovante bate com a guia</h2>
+   <p>Cada guia enviada pelo cartório vira um registro. Ela passa a conferida quando o comprovante tem o mesmo valor e foi pago até o vencimento. Valor diferente, data depois do vencimento ou beneficiário diferente geram divergência e alerta crítico. O agente não consulta banco nem sistema do cartório.</p>
+   <ul class="route"><li>Aberta</li><li>Comprovante enviado</li><li>Conferida</li></ul>
+   <p class="small">Saídas de erro: divergente ou vencida.</p>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Campo</th><th>Exemplo</th></tr></thead>
+   <tbody>
+    <tr><td>Tipo</td><td>Emolumentos, ITCMD, ITBI ou outra</td></tr>
+    <tr><td>Valor</td><td class="n">R$ 4.312,50</td></tr>
+    <tr><td>Vencimento</td><td class="n">10/12/2026</td></tr>
+    <tr><td>Mensagem de origem</td><td>Data e hora da mensagem do cartório</td></tr>
+    <tr><td>Status</td><td>Aberta, comprovante enviado, conferida, divergente ou vencida</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="autorizacao">
+ <div class="wrap">
+  <h2>A tabela de autorização trava o que o agente pode fazer</h2>
+  <p class="intro">O guia de implantação do OpenBot exige um quadro chamado “Registro mínimo de autorização”. Nele o dev define o que o agente acessa, quem fala com ele, o que ele envia e o que consulta. A regra do guia é dura: campo sem resposta é proibido, e o WhatsApp não é conectado enquanto o quadro estiver pendente. Hoje está todo pendente. Aqui está uma proposta com o que já foi decidido.</p>
+  <p class="warn">O ponto técnico mais importante: a conversa do cartório em <b>Read only</b> é o que impede o agente de responder ao cartório. Instrução no prompt não basta, e o próprio guia avisa isso.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Campo do guia</th><th>Proposta</th><th>Situação</th></tr></thead>
+   <tbody id="taut"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="painel-caso">
+ <div class="wrap cols">
+  <div>
+   <h2>O painel mostra, por caso</h2>
+   <ul class="plain">
+    <li>Estado atual, passo, quem age e há quantos dias úteis está parado (informativo).</li>
+    <li>Checklist com status por item e o que falta.</li>
+    <li>Guias com valor, vencimento e status; total pago e em aberto.</li>
+    <li>Versões da minuta e número de voltas.</li>
+    <li>Linha do tempo com cada transição, alerta e mensagem de origem.</li>
+    <li>Fila de confirmações que esperam o advogado.</li>
+   </ul>
+  </div>
+  <div id="em-aberto">
+   <h2>Em aberto</h2>
+   <ol class="rl">
+    <li>O dev preencher as linhas pendentes da tabela de autorização: região e serviços da AWS, administradores, provedor de IA, retenção e responsável.</li>
+    <li>Testar se o OpenBot aciona o agente a cada mensagem nova em Read only ou se ele precisa ler em intervalos.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="band"><div class="wrap">Fontes: “Governança por IA entre Advogado e Cartório de Registro Civil” (passos 1–15) e “Guia para implantar o OpenBot com WhatsApp e governança”. Versão de máquina: <code>modelo_estados_divorcio_extrajudicial.json</code>.</div></footer>
+
+<script>
+{
+const N=[
+ ['CASO_ABERTO','Caso aberto','A',0,'P1','','Cadastrar o caso no painel e pedir orçamento ao cartório'],
+ ['ORCAMENTO_SOLICITADO','Orçamento pedido','C',1,'P2','','Cartório informar o valor da escritura'],
+ ['ORCAMENTO_RECEBIDO','Orçamento recebido','A',2,'P2–3','','Aceitar o orçamento e pedir a lista de documentos'],
+ ['LISTA_DOCS_SOLICITADA','Lista pedida','C',3,'P3','','Cartório enviar a lista de documentos'],
+ ['DOCS_EM_PREPARACAO','Preparando docs','A',4,'P4','','Enviar todos os itens obrigatórios e a minuta da partilha'],
+ ['DOCS_EM_ANALISE','Docs em análise','C',5,'P5','','Cartório conferir e responder'],
+ ['DOCS_PENDENTES','Docs pendentes','A',5,'P5–6','','Analisar e enviar cada item apontado pelo cartório'],
+ ['DOCS_APROVADOS','Docs aprovados','A',6,'P6–7','','Pedir a minuta da escritura'],
+ ['MINUTA_SOLICITADA','Minuta pedida','C',7,'P7','','Cartório enviar a minuta'],
+ ['MINUTA_EM_REVISAO','Minuta em revisão','A',8,'P8, P10','','Conferir a minuta e responder com OK ou alterações'],
+ ['MINUTA_EM_AJUSTE','Minuta em ajuste','C',8,'P9','','Cartório responder às dúvidas ou enviar nova minuta'],
+ ['MINUTA_APROVADA','Minuta aprovada','A',9,'P9–10','','Pedir as guias de pagamento'],
+ ['GUIAS_SOLICITADAS','Guias pedidas','C',10,'P10','','Cartório enviar as guias de emolumentos e impostos'],
+ ['GUIAS_A_PAGAR','Guias a pagar','A',11,'P11–12','venc. da guia','Conferir, pagar e enviar o comprovante de cada guia até o vencimento lido da guia'],
+ ['GUIAS_PAGAS','Guias pagas','A',12,'P12–13','','Pedir o agendamento da assinatura'],
+ ['ASSINATURA_SOLICITADA','Assinatura pedida','C',13,'P13','','Cartório propor data, hora e modalidade'],
+ ['DATA_A_CONFIRMAR','Data a confirmar','A',14,'P14–15','','Validar a data com as partes e confirmar ao cartório'],
+ ['ASSINATURA_AGENDADA','Assinatura agendada','M',15,'P15','data marcada','Aguardar a data; o agente lembra o advogado'],
+ ['CONCLUIDO','Concluído','M',16,'—','estado final','Advogado marca a escritura assinada no painel']
+];
+const EXTRA=[
+ ['SUSPENSO','Suspenso','A','—','prazos congelados','Pausa manual; volta ao estado anterior ao retomar'],
+ ['CANCELADO','Cancelado','M','—','estado final','Encerramento manual pelo advogado']
+];
+const PH=[['Contato e orçamento',0],['Documentos',4],['Minuta da escritura',7],['Guias e pagamento',10],['Assinatura',13]];
+const E=[
+ ['CASO_ABERTO','ORCAMENTO_SOLICITADO','pede orçamento','adv'],
+ ['ORCAMENTO_SOLICITADO','ORCAMENTO_RECEBIDO','informa valor','cart'],
+ ['ORCAMENTO_RECEBIDO','LISTA_DOCS_SOLICITADA','pede lista de docs','adv'],
+ ['LISTA_DOCS_SOLICITADA','DOCS_EM_PREPARACAO','envia lista','cart'],
+ ['DOCS_EM_PREPARACAO','DOCS_EM_ANALISE','envia docs + partilha','adv'],
+ ['DOCS_EM_ANALISE','DOCS_APROVADOS','aprova docs','cart'],
+ ['DOCS_APROVADOS','MINUTA_SOLICITADA','pede minuta','adv'],
+ ['MINUTA_SOLICITADA','MINUTA_EM_REVISAO','envia minuta','cart'],
+ ['MINUTA_EM_REVISAO','MINUTA_APROVADA','dá OK','adv'],
+ ['MINUTA_APROVADA','GUIAS_SOLICITADAS','pede guias','adv'],
+ ['GUIAS_SOLICITADAS','GUIAS_A_PAGAR','envia guias','cart'],
+ ['GUIAS_A_PAGAR','GUIAS_PAGAS','comprovantes conferidos','agt'],
+ ['GUIAS_PAGAS','ASSINATURA_SOLICITADA','pede agendamento','adv'],
+ ['ASSINATURA_SOLICITADA','DATA_A_CONFIRMAR','propõe data','cart'],
+ ['DATA_A_CONFIRMAR','ASSINATURA_AGENDADA','confirma data','adv'],
+ ['ASSINATURA_AGENDADA','CONCLUIDO','marca no painel','adv']
+];
+const LOOPS=[['DOCS_PENDENTES','DOCS_EM_ANALISE','aponta faltantes','complementa'],['MINUTA_EM_REVISAO','MINUTA_EM_AJUSTE','responde','devolve']];
+const byId={};
+N.forEach(n=>{byId[n[0]]={id:n[0],t:n[1],l:n[2],r:n[3],p:n[4],d:n[5]}});
+const KC={A:'adv',C:'cart',M:'ink'};
+const WHO={A:['a','Advogado'],C:['c','Cartório'],M:['','—']};
+
+const flow=document.getElementById('flow');
+const drawFlow=()=>{
+ const W=flow.clientWidth;if(!W)return;
+ const m=12,rowH=68,bh=46,phH=34,top0=30;
+ const bw=Math.min(210,(W-2*m-40)/2),gap=W-2*m-2*bw;
+ const xA=m+bw/2,xC=W-m-bw/2,xM=W/2;
+ const lx=l=>l==='A'?xA:l==='C'?xC:xM;
+ const phOf=r=>{let k=0;PH.forEach((p,i)=>{if(r>=p[1])k=i});return k};
+ const top=r=>top0+r*rowH+(phOf(r)+1)*phH;
+ const H=top(16)+bh+14;
+ const fs=bw<170?13:14;
+ let s='<defs>'+['adv','cart','agt','ink'].map(k=>`<marker id="h-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--${k})"/></marker>`).join('')+'</defs>';
+ [['A','adv','Advogado'],['C','cart','Cartório']].forEach(([l,k,t])=>{
+  s+=`<rect x="${lx(l)-bw/2-8}" y="${top0}" width="${bw+16}" height="${H-top0-2}" rx="12" style="fill:color-mix(in srgb,var(--${k}) 5%,var(--bg))"/>`;
+  s+=`<text x="${lx(l)}" y="20" text-anchor="middle" style="fill:var(--${k});font-weight:700;font-size:15px">${t}</text>`;
+ });
+ PH.forEach(([t,r])=>{const y=top(r);
+  s+=`<line x1="${m}" x2="${W-m}" y1="${y-28}" y2="${y-28}" style="stroke:var(--rule)"/>`;
+  s+=`<text x="${m+4}" y="${y-10}" style="fill:var(--mute);font-weight:700">${t}</text>`;
+ });
+ E.forEach(([f,t,lab,k])=>{const a=byId[f],b=byId[t];
+  const x1=lx(a.l),y1=top(a.r)+bh,x2=lx(b.l),y2=top(b.r)-1;
+  s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${k});stroke-width:1.8" marker-end="url(#h-${k})"/>`;
+  s+=`<text x="${(x1+x2)/2}" y="${y1+16}" text-anchor="middle" style="fill:var(--${k});font-weight:600">${lab}</text>`;
+ });
+ LOOPS.forEach(([ai,ci,cToA,aToC])=>{const a=byId[ai],c=byId[ci];const y=top(a.r)+bh/2,xa=xA+bw/2,xc=xC-bw/2,cx=(xa+xc)/2;
+  s+=`<line x1="${xc}" y1="${y-7}" x2="${xa+1}" y2="${y-7}" style="stroke:var(--cart);stroke-width:1.8" marker-end="url(#h-cart)"/>`;
+  s+=`<line x1="${xa}" y1="${y+7}" x2="${xc-1}" y2="${y+7}" style="stroke:var(--adv);stroke-width:1.8" marker-end="url(#h-adv)"/>`;
+  if(gap>=120){s+=`<text x="${cx}" y="${y-13}" text-anchor="middle" style="fill:var(--cart);font-weight:600">${cToA}</text><text x="${cx}" y="${y+24}" text-anchor="middle" style="fill:var(--adv);font-weight:600">${aToC}</text>`}
+ });
+ {const d=byId.DATA_A_CONFIRMAR,q=byId.ASSINATURA_SOLICITADA;const y=top(d.r)+bh/2,x0=xA+bw/2,xq=xC-bw/4;
+  s+=`<path d="M${x0},${y} Q${xq},${y} ${xq},${top(q.r)+bh+1}" style="fill:none;stroke:var(--adv);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#h-adv)"/>`;
+  s+=`<text x="${xq+8}" y="${y-6}" style="fill:var(--adv);font-weight:600">recusa a data</text>`;}
+ Object.values(byId).forEach(n=>{const k=KC[n.l],x=lx(n.l)-bw/2,y=top(n.r),fin=n.id==='CONCLUIDO';
+  s+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" style="fill:color-mix(in srgb,var(--${k}) ${fin?16:10}%,var(--bg));stroke:var(--${k});stroke-width:${fin?2.5:1.5}"/>`;
+  s+=`<text class="nt" x="${x+10}" y="${y+19}" style="fill:var(--ink);font-weight:700;font-size:${fs}px">${n.t}</text>`;
+  s+=`<text class="nt" x="${x+10}" y="${y+37}" style="fill:var(--mute)">${n.p}${n.d?' · '+n.d:''}</text>`;
+ });
+ flow.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+};
+
+const gov=document.getElementById('gov');
+const drawGov=()=>{
+ const W=gov.clientWidth;if(!W)return;
+ const m=12,nw=112,nh=40,H=236,y0=40,ya=170,aw=140;
+ const xc=m+nw/2,xa=W-m-nw/2,xm=W/2;
+ let s='<defs>'+['adv','agt','ink','mute'].map(k=>`<marker id="g-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--${k})"/></marker>`).join('')+'</defs>';
+ s+=`<line x1="${xc+nw/2+1}" y1="${y0}" x2="${xa-nw/2-1}" y2="${y0}" style="stroke:var(--ink);stroke-width:1.8" marker-start="url(#g-ink)" marker-end="url(#g-ink)"/>`;
+ s+=`<text x="${xm}" y="${y0-9}" text-anchor="middle" style="fill:var(--ink);font-weight:600">conversa</text><text x="${xm}" y="${y0+21}" text-anchor="middle" style="fill:var(--mute)">WhatsApp</text>`;
+ s+=`<line x1="${xm}" y1="${y0+28}" x2="${xm}" y2="${ya-nh/2-2}" style="stroke:var(--agt);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#g-agt)"/>`;
+ s+=`<text x="${xm+8}" y="${(y0+ya)/2+12}" style="fill:var(--agt);font-weight:600">só lê</text>`;
+ const p0=[xm+aw/2,ya],p1=[xa,ya],p2=[xa,y0+nh/2+2];
+ s+=`<path d="M${p0} Q${p1} ${p2}" style="fill:none;stroke:var(--agt);stroke-width:1.8" marker-end="url(#g-agt)"/>`;
+ s+=`<text x="${(p0[0]+xa)/2}" y="${ya+44}" text-anchor="middle" style="fill:var(--agt);font-weight:600">alertas</text>`;
+ const q0=[xm-aw/2,ya],q1=[xc,ya],q2=[xc,y0+nh/2+2];
+ const mx=.25*q0[0]+.5*q1[0]+.25*q2[0],my=.25*q0[1]+.5*q1[1]+.25*q2[1];
+ s+=`<path d="M${q0} Q${q1} ${q2}" style="fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 4"/>`;
+ s+=`<circle cx="${mx}" cy="${my}" r="10" style="fill:var(--bg);stroke:var(--agt);stroke-width:1.8"/><path d="M${mx-5},${my-5}L${mx+5},${my+5}M${mx+5},${my-5}L${mx-5},${my+5}" style="stroke:var(--agt);stroke-width:2"/>`;
+ s+=`<text x="${(q0[0]+xc)/2}" y="${ya+44}" text-anchor="middle" style="fill:var(--mute);font-weight:600">nunca escreve</text>`;
+ [[xc,y0,nw,'cart','Cartório'],[xa,y0,nw,'adv','Advogado'],[xm,ya,aw,'agt','Agente de IA']].forEach(([x,y,w,k,t])=>{
+  s+=`<rect x="${x-w/2}" y="${y-nh/2}" width="${w}" height="${nh}" rx="8" style="fill:color-mix(in srgb,var(--${k}) 12%,var(--bg));stroke:var(--${k});stroke-width:1.5"/>`;
+  s+=`<text class="nt" x="${x}" y="${y+5}" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:14px">${t}</text>`;
+ });
+ gov.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+};
+
+const roFlow=new ResizeObserver(drawFlow);roFlow.observe(flow);
+const roGov=new ResizeObserver(drawGov);roGov.observe(gov);
+
+const stRows=N.map(n=>[n[1],n[0],n[4],n[2],n[6],n[5]]).concat(EXTRA.map(x=>[x[1],x[0],x[3],x[2],x[5],x[4]]));
+document.getElementById('tst').innerHTML=stRows.map(([t,id,p,l,f,d])=>`<tr><td><b>${t}</b><code>${id}</code></td><td class="n">${p}</td><td><span class="who ${WHO[l][0]}">${WHO[l][1]}</span></td><td>${f}</td></tr>`).join('');
+
+const AL=[
+ ['Informação','Mudança de estado; guia, minuta ou data recebida','Só no relatório das 16h','Linha do tempo'],
+ ['Atenção','Guia vence em até 3 dias corridos; 3ª volta da minuta; validade de documento vence antes da assinatura','Imediato','Destaque amarelo'],
+ ['Crítico','Guia vence hoje ou venceu sem comprovante; comprovante diverge da guia; assinatura em até 2 dias úteis com pendência','Imediato, sem deduplicação','Topo do painel'],
+ ['Desvio de fluxo','A conversa pulou uma etapa','Imediato','Marca no caso'],
+ ['Confirmar','O agente não tem certeza do que uma mensagem significa','Imediato, com a pergunta','Botões Confirmar / Corrigir']
+];
+document.getElementById('tal').innerHTML=AL.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const AUT=[
+ ['Host e sistema operacional','AWS, para tudo: OpenBot, painel e dados. Precisa ficar ligado para ler as mensagens e mandar o relatório das 16h','Decidido: AWS. Pendentes: região, serviços e permissões'],
+ ['Número de WhatsApp e tipo','Número do próprio advogado (My personal number), porque a conversa com o cartório acontece nele','Decidido'],
+ ['Quem pode pedir tarefas ao agente','Só o advogado, no chat dele com o OpenBot','Decidido'],
+ ['Contatos em Read only','Só os cartórios com caso ativo. Nenhuma outra conversa do advogado entra','Decidido'],
+ ['Operadores e administradores do OpenBot','—','Pendente'],
+ ['Pastas, sistemas e integrações','Conversas dos cartórios; pasta com os anexos dos casos; gravação no painel. Computer Use, scripts locais e navegador com login desligados','Integração do painel precisa de autorização registrada'],
+ ['Fontes de consulta','Mensagens e anexos das conversas dos cartórios e os dados do painel','Proposta: sem web aberta'],
+ ['Proibido','Escrever, reagir ou enviar arquivo ao cartório; ler outras conversas; enviar a terceiros; pagar ou agendar; tratar questões sobre filhos','Decidido'],
+ ['Destinatários e mensagens','Só o WhatsApp do advogado: alertas e relatório das 16h, sem anexos e sem números de documentos pessoais','Decidido'],
+ ['O que exige aprovação','Nenhum envio ao cartório (é proibido). Leitura incerta espera confirmação do advogado. Concluir, suspender e cancelar só ele faz, no painel','Decidido'],
+ ['Provedor de IA e conta','— O provedor recebe mensagens e documentos com dados pessoais e patrimoniais das partes (LGPD)','Pendente'],
+ ['Retenção de conversas e arquivos','—','Pendente'],
+ ['Responsável, data e próxima revisão','—','Pendente']
+];
+document.getElementById('taut').innerHTML=AUT.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const DOC=[
+ ['D01','Certidão de casamento atualizada','Sempre','Emissão até 90 dias antes da assinatura'],
+ ['D02','RG ou CNH, cônjuge 1','Sempre','Nome confere com a certidão; legível'],
+ ['D03','RG ou CNH, cônjuge 2','Sempre','Nome confere com a certidão; legível'],
+ ['D04','Comprovante de residência, cônjuge 1','Sempre','Emissão até 90 dias'],
+ ['D05','Comprovante de residência, cônjuge 2','Sempre','Emissão até 90 dias'],
+ ['D06','Certidão de nascimento de cada filho','Se houver filhos, uma por filho','Quantidade igual à de filhos cadastrados'],
+ ['D08','Minuta da partilha de bens','Se houver bens','Enviada com os documentos (passo 4)']
+];
+document.getElementById('tdoc').innerHTML=DOC.map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const BEM=[
+ ['B01','Imóvel','Matrícula atualizada; IPTU; contrato de compra e venda, se não registrado; contrato de financiamento, se financiado'],
+ ['B02','Veículo ou moto','CRV'],
+ ['B03','Dinheiro ou conta','Extrato ou declaração do valor'],
+ ['B04','Investimentos','Extrato da instituição com a posição'],
+ ['B05','Ações ou participação societária','Contrato social atualizado ou extrato da corretora'],
+ ['B06','Joias ou objetos de arte','Descrição e avaliação ou nota']
+];
+document.getElementById('tbem').innerHTML=BEM.map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

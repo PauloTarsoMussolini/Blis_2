@@ -1,0 +1,116 @@
+1
+00:00:00,600 --> 00:00:05,384
+Um divórcio consensual em cartório parece simples.
+
+2
+00:00:05,434 --> 00:00:11,798
+Mas são quinze etapas, vários documentos e guias com data de vencimento.
+
+3
+00:00:11,848 --> 00:00:15,943
+E tudo é combinado por mensagens de WhatsApp.
+
+4
+00:00:17,043 --> 00:00:20,987
+Uma mensagem curta passa despercebida.
+
+5
+00:00:21,037 --> 00:00:25,236
+Um documento é recusado e ninguém percebe.
+
+6
+00:00:25,286 --> 00:00:31,265
+Um comprovante sai com o valor errado, e a escritura atrasa semanas.
+
+7
+00:00:32,365 --> 00:00:35,534
+Apresentamos a Minuta Certa.
+
+8
+00:00:35,584 --> 00:00:42,894
+Um agente que lê a conversa entre o advogado e o cartório, sem nunca escrever ao cartório.
+
+9
+00:00:42,944 --> 00:00:46,748
+E que mantém o caso organizado sozinho.
+
+10
+00:00:47,848 --> 00:00:55,452
+Quando o cartório manda a lista de documentos em texto livre, o agente monta o checklist na hora.
+
+11
+00:00:55,502 --> 00:01:00,351
+E acompanha o que foi entregue, aceito ou recusado.
+
+12
+00:01:01,451 --> 00:01:08,181
+Se a mensagem é ambígua, como um simples “pode seguir”, o agente não adivinha.
+
+13
+00:01:08,231 --> 00:01:13,060
+Ele pergunta ao advogado, que confirma com um toque.
+
+14
+00:01:13,110 --> 00:01:19,044
+Confirmado, o checklist fecha com todos os documentos aceitos.
+
+15
+00:01:20,144 --> 00:01:23,219
+As guias chegam como imagem.
+
+16
+00:01:23,269 --> 00:01:29,473
+O agente de IA, no Amazon Bedrock, lê o tipo, o valor e o vencimento.
+
+17
+00:01:29,523 --> 00:01:34,962
+O único prazo do processo é esse: o vencimento de cada guia.
+
+18
+00:01:36,062 --> 00:01:41,406
+Quando o comprovante não bate com a guia, o alerta é crítico.
+
+19
+00:01:41,456 --> 00:01:47,821
+Aqui, os dígitos foram invertidos: R$ 180,00 de diferença.
+
+20
+00:01:47,871 --> 00:01:52,415
+A guia continua em aberto até o pagamento certo.
+
+21
+00:01:53,515 --> 00:02:00,569
+Todo dia, às 16h, o advogado recebe um relatório no próprio WhatsApp.
+
+22
+00:02:00,619 --> 00:02:06,453
+Guias conferidas, assinatura agendada, lembrete na véspera.
+
+23
+00:02:07,553 --> 00:02:10,483
+A IA só lê e classifica.
+
+24
+00:02:10,533 --> 00:02:16,642
+Quem decide etapa, prazo e alerta é um motor de regras auditável.
+
+25
+00:02:16,692 --> 00:02:21,817
+Cada mudança fica registrada com a mensagem que a causou.
+
+26
+00:02:21,867 --> 00:02:27,391
+Tudo roda na AWS, com o agente de IA no Amazon Bedrock.
+
+27
+00:02:28,491 --> 00:02:31,265
+Menos prazo perdido.
+
+28
+00:02:31,315 --> 00:02:34,445
+Mais escrituras assinadas.
+
+29
+00:02:34,495 --> 00:02:36,784
+Minuta Certa.
+

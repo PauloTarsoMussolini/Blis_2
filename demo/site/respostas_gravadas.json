@@ -1,0 +1,496 @@
+{
+ "p01": {
+  "resumo": "Advogado solicita orçamento para escritura de divórcio com partilha de bens (apartamento e carro)",
+  "eventos": [
+   {
+    "tipo": "EV_A_PEDE_ORCAMENTO",
+    "certeza": 0.97,
+    "motivo": "Advogado pede orçamento da escritura informando resumo dos bens a partilhar."
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2538,
+   "tokens": {
+    "inputTokens": 3886,
+    "outputTokens": 157,
+    "totalTokens": 4043,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p02": {
+  "resumo": "Cartório envia orçamento dos emolumentos da escritura de partilha.",
+  "eventos": [
+   {
+    "tipo": "EV_C_ENVIA_ORCAMENTO",
+    "certeza": 0.97,
+    "motivo": "Cartório informa o valor da escritura referente aos emolumentos.",
+    "valor": 3950
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2198,
+   "tokens": {
+    "inputTokens": 3858,
+    "outputTokens": 147,
+    "totalTokens": 4005,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p03": {
+  "resumo": "Advogado aceita o orçamento e solicita a lista de documentos necessários",
+  "eventos": [
+   {
+    "tipo": "EV_A_PEDE_LISTA_DOCS",
+    "certeza": 0.97,
+    "motivo": "Advogado pede a relação de documentos após concordar com o orçamento"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 1889,
+   "tokens": {
+    "inputTokens": 3829,
+    "outputTokens": 143,
+    "totalTokens": 3972,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p04": {
+  "resumo": "Cartório envia a relação de documentos necessários para a escritura",
+  "eventos": [
+   {
+    "tipo": "EV_C_ENVIA_LISTA_DOCS",
+    "certeza": 0.97,
+    "motivo": "Cartório lista os documentos exigidos para dar andamento ao processo",
+    "itens": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "D08",
+     "B01.MAT",
+     "B01.IPTU",
+     "B02.CRV"
+    ]
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2565,
+   "tokens": {
+    "inputTokens": 3882,
+    "outputTokens": 195,
+    "totalTokens": 4077,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p05": {
+  "resumo": "Advogado envia todos os documentos pendentes e a minuta da partilha de bens",
+  "eventos": [
+   {
+    "tipo": "EV_A_ENVIA_DOCS",
+    "certeza": 0.97,
+    "motivo": "Advogado anexa certidão, RGs/CNH, comprovantes de residência, matrícula, IPTU, CRV e minuta",
+    "itens": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "B01.MAT",
+     "B01.IPTU",
+     "B02.CRV",
+     "D08"
+    ]
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2739,
+   "tokens": {
+    "inputTokens": 3913,
+    "outputTokens": 218,
+    "totalTokens": 4131,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p06": {
+  "resumo": "Cartório aponta pendências na documentação: CNH do Bruno ilegível e IPTU desatualizado (2025, precisa 2026).",
+  "eventos": [
+   {
+    "tipo": "EV_C_APONTA_PENDENCIA",
+    "certeza": 0.97,
+    "motivo": "Cartório indica documentos com problema: CNH ilegível e IPTU desatualizado.",
+    "itens": [
+     "D03",
+     "B01.IPTU"
+    ]
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2449,
+   "tokens": {
+    "inputTokens": 3812,
+    "outputTokens": 190,
+    "totalTokens": 4002,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p07": {
+  "resumo": "Advogado reenvia documentos pendentes: CNH do Bruno e IPTU do apartamento",
+  "eventos": [
+   {
+    "tipo": "EV_A_ENVIA_DOCS",
+    "certeza": 0.95,
+    "motivo": "Advogado envia novamente documentos que estavam com status RECUSADO no checklist",
+    "itens": [
+     "D03",
+     "B01.IPTU"
+    ]
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2289,
+   "tokens": {
+    "inputTokens": 3834,
+    "outputTokens": 171,
+    "totalTokens": 4005,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p08": {
+  "resumo": "Cartório responde de forma breve e ambígua enquanto documentos estão em análise",
+  "eventos": [
+   {
+    "tipo": "EV_C_APROVA_DOCS",
+    "certeza": 0.6,
+    "motivo": "Mensagem curta 'Pode seguir' durante fase de análise de documentos provavelmente indica aprovação, mas é ambígua",
+    "pergunta": "O cartório confirmou que a documentação está completa e aprovada?"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2698,
+   "tokens": {
+    "inputTokens": 3771,
+    "outputTokens": 193,
+    "totalTokens": 3964,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p09": {
+  "resumo": "Advogado confirma aprovação dos documentos e solicita a minuta da escritura.",
+  "eventos": [
+   {
+    "tipo": "EV_A_PEDE_MINUTA",
+    "certeza": 0.95,
+    "motivo": "Advogado pede explicitamente o envio da minuta da escritura, etapa coerente após docs aprovados."
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2274,
+   "tokens": {
+    "inputTokens": 3777,
+    "outputTokens": 155,
+    "totalTokens": 3932,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p10": {
+  "resumo": "Cartório envia a minuta da escritura para conferência do advogado.",
+  "eventos": [
+   {
+    "tipo": "EV_C_ENVIA_MINUTA",
+    "certeza": 0.97,
+    "motivo": "Cartório envia o arquivo da minuta da escritura para análise, conforme solicitado anteriormente."
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2287,
+   "tokens": {
+    "inputTokens": 3798,
+    "outputTokens": 149,
+    "totalTokens": 3947,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p11": {
+  "resumo": "Advogado devolve a minuta apontando erro na cláusula 3 referente à partilha do carro",
+  "eventos": [
+   {
+    "tipo": "EV_A_DEVOLVE_MINUTA",
+    "certeza": 0.95,
+    "motivo": "Advogado solicita correção na minuta indicando erro na atribuição do bem (carro) na cláusula 3"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2226,
+   "tokens": {
+    "inputTokens": 3793,
+    "outputTokens": 163,
+    "totalTokens": 3956,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p12": {
+  "resumo": "Cartório envia minuta revisada da escritura (v2) após correções.",
+  "eventos": [
+   {
+    "tipo": "EV_C_ENVIA_MINUTA",
+    "certeza": 0.97,
+    "motivo": "Cartório envia versão revisada da minuta da escritura após ajustes solicitados."
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2073,
+   "tokens": {
+    "inputTokens": 3803,
+    "outputTokens": 142,
+    "totalTokens": 3945,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p13": {
+  "resumo": "Advogado aprova a minuta e solicita as guias de pagamento",
+  "eventos": [
+   {
+    "tipo": "EV_A_APROVA_MINUTA",
+    "certeza": 0.98,
+    "motivo": "Advogado declara explicitamente que a minuta está OK"
+   },
+   {
+    "tipo": "EV_A_PEDE_GUIAS",
+    "certeza": 0.95,
+    "motivo": "Advogado solicita o envio das guias de pagamento"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2250,
+   "tokens": {
+    "inputTokens": 3779,
+    "outputTokens": 192,
+    "totalTokens": 3971,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p14": {
+  "resumo": "Cartório envia duas guias de pagamento: ITCMD e emolumentos.",
+  "eventos": [
+   {
+    "tipo": "EV_C_ENVIA_GUIA",
+    "certeza": 0.98,
+    "motivo": "Guia de ITCMD enviada com vencimento e valor.",
+    "guia": {
+     "tipo": "ITCMD",
+     "valor": 4312.5,
+     "vencimento": "14/12/2026"
+    }
+   },
+   {
+    "tipo": "EV_C_ENVIA_GUIA",
+    "certeza": 0.98,
+    "motivo": "Guia de emolumentos enviada com vencimento e valor.",
+    "guia": {
+     "tipo": "EMOLUMENTOS",
+     "valor": 3950,
+     "vencimento": "16/12/2026"
+    }
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 3347,
+   "tokens": {
+    "inputTokens": 5411,
+    "outputTokens": 291,
+    "totalTokens": 5702,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p15": {
+  "resumo": "Advogado envia comprovante de pagamento do ITCMD, porém o valor pago (R$ 4.132,50) difere do valor da guia aberta (R$ 4.312,50).",
+  "eventos": [
+   {
+    "tipo": "EV_A_ENVIA_COMPROVANTE",
+    "certeza": 1,
+    "motivo": "Advogado envia comprovante de pagamento da guia ITCMD",
+    "comprovante": {
+     "beneficiario": "Fazenda Estadual Exemplo (fictícia)",
+     "data_pagamento": "11/12/2026",
+     "guia_tipo": "ITCMD",
+     "valor": 4132.5
+    }
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 3310,
+   "tokens": {
+    "inputTokens": 4621,
+    "outputTokens": 247,
+    "totalTokens": 4868,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p16": {
+  "resumo": "Advogado envia comprovante de pagamento da guia de ITCMD no valor de R$ 4.312,50.",
+  "eventos": [
+   {
+    "tipo": "EV_A_ENVIA_COMPROVANTE",
+    "certeza": 0.95,
+    "motivo": "Advogado envia comprovante de pagamento do ITCMD como correção de envio anterior.",
+    "comprovante": {
+     "beneficiario": "Fazenda Estadual Exemplo (fictícia)",
+     "data_pagamento": "11/12/2026",
+     "guia_tipo": "ITCMD",
+     "valor": 4312.5
+    }
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2974,
+   "tokens": {
+    "inputTokens": 4628,
+    "outputTokens": 239,
+    "totalTokens": 4867,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p17": {
+  "resumo": "Advogado envia comprovante de pagamento da guia de emolumentos",
+  "eventos": [
+   {
+    "tipo": "EV_A_ENVIA_COMPROVANTE",
+    "certeza": 0.98,
+    "motivo": "Advogado envia comprovante de pagamento da guia de emolumentos com valor e beneficiário informados no anexo",
+    "comprovante": {
+     "beneficiario": "Cartório Exemplo — 2º Registro Civil (fictício)",
+     "data_pagamento": "14/12/2026",
+     "guia_tipo": "EMOLUMENTOS",
+     "valor": 3950
+    }
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2906,
+   "tokens": {
+    "inputTokens": 4622,
+    "outputTokens": 243,
+    "totalTokens": 4865,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p18": {
+  "resumo": "Advogado pede o agendamento da assinatura da escritura",
+  "eventos": [
+   {
+    "tipo": "EV_A_PEDE_AGENDAMENTO",
+    "certeza": 0.95,
+    "motivo": "Advogado solicita diretamente o agendamento da assinatura da escritura"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 1885,
+   "tokens": {
+    "inputTokens": 3874,
+    "outputTokens": 139,
+    "totalTokens": 4013,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p19": {
+  "resumo": "Cartório propõe data e horário para assinatura presencial",
+  "eventos": [
+   {
+    "tipo": "EV_C_PROPOE_DATA",
+    "certeza": 0.95,
+    "motivo": "Cartório informa data, horário e modalidade da assinatura",
+    "data_hora": "18/12/2026 10:00",
+    "modalidade": "PRESENCIAL"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2068,
+   "tokens": {
+    "inputTokens": 3883,
+    "outputTokens": 162,
+    "totalTokens": 4045,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ },
+ "p20": {
+  "resumo": "Advogado confirma a data e horário propostos para a assinatura presencial",
+  "eventos": [
+   {
+    "tipo": "EV_A_CONFIRMA_DATA",
+    "certeza": 0.95,
+    "motivo": "Advogado confirma explicitamente a data e horário 18/12 às 10h, presencial",
+    "data_hora": "18/12/2026 10:00",
+    "modalidade": "PRESENCIAL"
+   }
+  ],
+  "_meta": {
+   "modelo": "us.anthropic.claude-sonnet-5",
+   "ms": 2243,
+   "tokens": {
+    "inputTokens": 3881,
+    "outputTokens": 179,
+    "totalTokens": 4060,
+    "cacheReadInputTokens": 0,
+    "cacheWriteInputTokens": 0
+   }
+  }
+ }
+}
